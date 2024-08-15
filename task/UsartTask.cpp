@@ -1,0 +1,45 @@
+//#include "globalval.h"
+#include "user.h"
+
+
+u8 modelbusreqflag;
+u8 getbranch[]={0x7E,0x98,0x04,0x20,0x53,0x05,0x00,0x20,0x0D };
+u8 setbranch[10]={0x7E,0x98,0x05,0x23,0x00,0x00,0x00,0x00,0x00,0x0D};
+u8 setbranchflag=0;
+
+
+void Uart_Task(void * pvParameters)
+{
+		while (1)
+	{
+		
+//上位机接口及测试用
+	    pusart4->onRecvFrame((PTRFUN1)DuleWithData);
+
+		
+		
+		  if(modelbusreqflag==1)
+			 {
+				 modelbusreqflag=0;
+				
+					pusart3->onRecvFrame((PTRFUN1)DuleWithBranch);
+				 if(setbranchflag==0)
+				 {
+					 pusart3->SendData(getbranch,9);
+				 }
+				 else if(setbranchflag==1)
+				 {
+					 setbranchflag=0;
+					 pusart3->SendData(setbranch,10);
+				 }
+				 
+					 reSetBranch();
+
+			 }
+		
+		
+			
+		vTaskDelay(150 / portTICK_RATE_MS);
+	}
+}
+
