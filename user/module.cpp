@@ -56,54 +56,54 @@ void Module::AssignAndGetData(CanRuleLn *pruleCtrl,DATABASE *pdata)
 			 m_pcurr[4]=0;
 	     for(u8 i=0;i< ((CanRuleLn *)pruleCtrl)->m_MoudleAccCount;i++)
 			 {
-								     if((((u32)1<<i)&m_ModuleCommStatus)!=0)//只统计在线模块的电流
-										 {
-											    
-											      if(typedata[i]==DCDC)//统计光伏数量
-														{
-															
-															 m_scrCount++;
-														}
-	
-														 if(typedata[i]==ACDC)//在整流模块条件下才计算，输入电流
-													  {   
-												    
-															 m_smrCount++;
-													 
-																if((phadat[i]%3==0)&&(phadat[i]>0))//C相电流
-																{
-																	m_pcurr[2]+=vAccpdata[i]/10;
-																}
-																 
-																if(phadat[i]%3==1)//A相电流
-																{
-																	m_pcurr[3]+=vAccpdata[i]/10;
-																}
-																
-																if(phadat[i]%3==2)//B相电流
-																{
-																	m_pcurr[4]+=vAccpdata[i]/10;
-																}
-															
+					if((((u32)1<<i)&m_ModuleCommStatus)!=0)//只统计在线模块的电流
+					{
+						
+							if(typedata[i]==DCDC)//统计光伏数量
+								{
+									
+										m_scrCount++;
+								}
 
-																if(plimitdat[i]==1)//设置限流标志，只要有一个模块限流，就设为限流
-																{
-																
-																		
-																			 *m_pworkstatus=1;
-																}
-													
-													
-													
-													
-													
-													
-												    }
-													
-												  
-														tatalRateI+=prateI[i];//统计系统况额定电流
+									if(typedata[i]==ACDC)//在整流模块条件下才计算，输入电流
+								{   
+							
+										m_smrCount++;
+								
+										if((phadat[i]%3==0)&&(phadat[i]>0))//C相电流
+										{
+											m_pcurr[2]+=vAccpdata[i]/10;
+										}
+											
+										if(phadat[i]%3==1)//A相电流
+										{
+											m_pcurr[3]+=vAccpdata[i]/10;
+										}
+										
+										if(phadat[i]%3==2)//B相电流
+										{
+											m_pcurr[4]+=vAccpdata[i]/10;
+										}
+									
+
+										if(plimitdat[i]==1)//设置限流标志，只要有一个模块限流，就设为限流
+										{
+										
 												
-										 }
+														*m_pworkstatus=1;
+										}
+							
+							
+							
+							
+							
+							
+							}
+							
+							
+								tatalRateI+=prateI[i];//统计系统况额定电流
+						
+					}
 			 }
 			     
 	    ModuleCap=tatalRateI/(m_scrCount+m_smrCount);//计算模块平均容量
