@@ -19,6 +19,7 @@ Monitor *pMonitor=&gMonitor;
 
 s8 limitIaddr[30];//记录能够设置单相限流模块的真正地址,初始值应设为-1表示没有有效模块,取值0~29,表示1~30号模块
 
+
 u8 limitcount=0;
 s16 gSetLimitI=550/*0.1A*/; 
 u32 powrlimitA;/*A相限流值*/; 
