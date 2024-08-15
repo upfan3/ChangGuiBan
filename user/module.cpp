@@ -20,12 +20,14 @@ Module::~Module()
 }
 
 
+
 void Module::SetPara(u16 *_pcurr,u8 * _pworkstatus,u8 *_psetflag,u8  *_prfreshdata)
 {
 	   m_pcurr=_pcurr;//总电流信息
 	   m_pworkstatus=_pworkstatus;//限流信息
 	   m_psetflag=_psetflag;//是否刷新模块数据
 	   m_prfreshdata=_prfreshdata;//更新模块显示数据
+
 } 
 
 void Module::AssignAndGetData(CanRuleLn *pruleCtrl,DATABASE *pdata)
