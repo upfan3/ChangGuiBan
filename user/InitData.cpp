@@ -133,6 +133,7 @@ u8 branch[8]={0,0,0,0,0,0,0,0};
 //u8 range[4]={2,0,0,0};
 u8 gprotocol=0;
 u8 gDoType[9]={1,2,3,4,5,6,5,5,5};//Do1~Do6告警类型
+u8 gSetExternDo = 0;
 //在此处以上增加单字节参数
 u8 EndParaData=0xFF;
 

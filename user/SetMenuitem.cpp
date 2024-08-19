@@ -1484,12 +1484,15 @@ void SetOter(Screen *pCurrentScreen)//¹¤³§ÉèÖÃ
 					
 					
 				}
-				
 			
-
      			genterflag=0;//
 		}
-		
+		else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==&pdisDisPlayData[29])&&(genterflag==1))
+		{
+			           gSetExternDo=pdisDisPlayData[29];
+								 pgh52c0->savePara(&gSetExternDo);
+				         genterflag=0;//
+		}
 		
 	  
 

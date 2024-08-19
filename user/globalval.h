@@ -597,6 +597,7 @@ extern u16 gbattTestCount;
 extern uTIME gtestStarTimer ,gtestStopTimer ;//保存测试起止时间 结束时间
 extern u8 monitor_addr;
 extern u8 gDoType[9];
+extern u8 gSetExternDo;
 
 //设置参数
 

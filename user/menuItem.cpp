@@ -402,6 +402,7 @@ u8 setMenu(Item **ppItem)
 			(*(u16*)&pdisDisPlayData[25])=ipPort;
 				    pdisDisPlayData[27] = gprotocol;
 				    pdisDisPlayData[28] = 0;
+				    pdisDisPlayData[29] = gSetExternDo;
 				
 				   for(u8 i=0;i<4;i++)
 					{
@@ -439,6 +440,7 @@ u8 setMenu(Item **ppItem)
 					SetScreenItem(NULL,               (u8 *)"DNS:%D-%D-%D-%D",     NULL                    , &pdisDisPlayData[21], &gDNS[0], MODIFI_PARA);	
 					SetScreenItem(NULL,               (u8 *)"protocl     %l" ,     NULL                    , ProtoclList,&pdisDisPlayData[27],MODIFI_PARA);	
           SetScreenItem(NULL,               (u8 *)"net status   %D",		 NULL		                 , &connetstatus,NULL, NONE_DO);
+					SetScreenItem(NULL,               (u8 *)"Extern Do    %l",		 NULL		                 , OnOffLis,         &pdisDisPlayData[29],MODIFI_PARA);
           SetScreenItem(NULL);//½áÊø
 					return 1; 
 			  }
