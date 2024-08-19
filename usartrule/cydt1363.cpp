@@ -1544,8 +1544,19 @@ void CYDT1363::setE244F(void)
 				 {  
 					 
 					    SetOneByteData(m_dataflag);//dataflag
-					    SetOneByteData(2);//2个用户分路
-					    for(u8 i=0;i<2;i++)
+					 
+					     u8 downChNum = 4;
+							if(gSetExternDo == 0)  //未使用扩展Do
+							{
+									downChNum = 4;
+							}
+							else if(gSetExternDo == 1)//使用扩展Do
+							{
+								 downChNum = 2;
+							}
+					 
+					    SetOneByteData(downChNum);//2个用户分路
+					    for(u8 i=0;i<downChNum;i++)
 						 {
 							    SetOneByteSwitchStatus(0x80,(pDC8data[i]&0x00000001));//下电告警
 							    SetOneByteSwitchStatus(0x03,(pDC8data[i]&0x00000080));//断路器告警						  
@@ -1559,7 +1570,7 @@ void CYDT1363::setE244F(void)
 						 }
 					    
 				 }
-				 else if((command_group>0)&&(command_group<=2))//command_group有效取值 1--4（返回单分路）
+				 else if((command_group>0)&&(command_group<=4))//command_group有效取值 1--4（返回单分路）
 				 {
 					     SetOneByteData(m_dataflag);//dataflag
 					     SetOneByteSwitchStatus(0x80,(pDC8data[command_group-1]&0x00000001));//下电告警
@@ -1715,8 +1726,18 @@ void CYDT1363::setE246F(void)
 	 if(AsciitoHex(&command_group,&m_recvdata[0])==0){ReturnVailData(6);return ;}//无效命令;
 	  if(command_group==0xff)
 		{
-			  SetOneByteData(4);//2个用户分路
-			 for(u8 i=0;i<4;i++)
+			  u8 downChNum = 4;
+					if(gSetExternDo == 0)  //未使用扩展Do
+					{
+							downChNum = 4;
+					}
+					else if(gSetExternDo == 1)//使用扩展Do
+					{
+						 downChNum = 2;
+					}
+			
+			 SetOneByteData(downChNum);//2个用户分路
+			 for(u8 i=0;i<downChNum;i++)
 		   {
 					if(gDcParam0[i].st_downModle>0)
 					{
@@ -2753,16 +2774,31 @@ void CYDT1363::setE1D2(void)
 	     SetOneByteData(Dilist[gInPutAlarm[10].st_AlarmType]);
 	     SetOneByteData(Dilist[gInPutAlarm[11].st_AlarmType]);
 			 
-			 SetOneByteData(9);//数字输出数
+			 
+			 u8 doChNum = 6;
+				if(gSetExternDo == 0)  //未使用扩展Do
+				{
+						doChNum = 6;
+				}
+				else if(gSetExternDo == 1)//使用扩展Do
+				{
+					 doChNum = 9;
+				}
+			 
+			 SetOneByteData(doChNum);//数字输出数
          SetOneByteData(gDoType[0]);
 				 SetOneByteData(gDoType[1]);
 			   SetOneByteData(gDoType[2]);
 				 SetOneByteData(gDoType[3]);
 				 SetOneByteData(gDoType[4]);
 			   SetOneByteData(gDoType[5]);
+				
+				if(gSetExternDo == 1)
+				{
 				 SetOneByteData(gDoType[6]);
 				 SetOneByteData(gDoType[7]);
 				 SetOneByteData(gDoType[8]);
+				}
 				 
 			 
 			 SetOneByteData(1);//温度数
@@ -3333,8 +3369,19 @@ void CYDT1363::setE244(void)//租户获取告警量
 	                        if(command_group==0xff)	
 													{
                               SetOneByteData(m_dataflag);
-														  SetOneByteData(4);//租户数量 M
-															for(u8 i=0;i<4;i++)
+														  
+														   u8 downChNum = 4;
+															if(gSetExternDo == 0)  //未使用扩展Do
+															{
+																	downChNum = 4;
+															}
+															else if(gSetExternDo == 1)//使用扩展Do
+															{
+																 downChNum = 2;
+															}
+														   
+														  SetOneByteData(downChNum);//租户数量 M
+															for(u8 i=0;i<downChNum;i++)
 															{
 																 SetOneByteSwitchStatus(0x80,(pDC8data[i]&0x00000001));//租户一次下电告警
 																 SetOneByteSwitchStatus(0x03,(pDC8data[i]&0x00000080));//租户负载分路断告警
@@ -3537,9 +3584,19 @@ void CYDT1363::setE246(void)//获取用租户参数
 	
 	        if(AsciitoHex(&command_group,&m_recvdata[0])==0){ReturnVailData(6);return ;}//无效命令;
 	         if(command_group==0xff)
-					 {						 
-							SetOneByteData(4);//租户数量 n
-							for(u8 i=0;i<4;i++)
+					 {	
+                u8 downChNum = 4;
+								if(gSetExternDo == 0)  //未使用扩展Do
+								{
+										downChNum = 4;
+								}
+								else if(gSetExternDo == 1)//使用扩展Do
+								{
+									 downChNum = 2;
+								}
+						 
+							SetOneByteData(downChNum);//租户数量 n
+							for(u8 i=0;i<downChNum;i++)
 						{
 							
 							 u8 tmpdata=0;

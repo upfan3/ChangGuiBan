@@ -203,7 +203,16 @@ void DownElectronicCtrl(void)
 	 u8  *pDC8data=gDCdistribution.pst_status;
    if(genableTimeFlag==0)return;
 		u8 tmp=1;
-	 for(i=0;i<2;i++)
+	 u8 downChNum = 4;
+	if(gSetExternDo == 0)  //未使用扩展Do
+	{
+		  downChNum = 4;
+	}
+	else if(gSetExternDo == 1)//使用扩展Do
+	{
+		 downChNum = 2;
+	}
+	 for(i=0;i<downChNum;i++)
 	{
 		
 

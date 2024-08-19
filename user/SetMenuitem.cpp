@@ -466,8 +466,8 @@ void SetUserDownPara(Screen *pCurrentScreen)//设置用户下电
            if((pCurrentScreen->m_EnterStatus!=3)||//在非设置参数时可赋值
 					(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[0])&&(pCurrentScreen->m_EnterStatus==3)))//在设置参数,且参数为模块号时可赋值
 				{
-					              if(pdisDisPlayData[0]>=3) pdisDisPlayData[0]=1;
-					              if(pdisDisPlayData[0]==0) pdisDisPlayData[0]=2;
+					              if(pdisDisPlayData[0]>4) pdisDisPlayData[0]=1;
+					              if(pdisDisPlayData[0]==0) pdisDisPlayData[0]=4;
 					            
 											pdisDisPlayData[1]=gDcParam0[pdisDisPlayData[0]-1].st_downModle; 
 										 (*(u16 *)(&pdisDisPlayData[2]))=gDcParam0[pdisDisPlayData[0]-1].st_LDVoltage;
@@ -1464,8 +1464,22 @@ void SetOter(Screen *pCurrentScreen)//工厂设置
 		}
 			else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==&pdisDisPlayData[28])
 		{
-			       gTestDo=1;                 
-			   for(u8 i=0;i<9;i++)			
+			       gTestDo=1;  
+
+        		u8 doChNum = 6;
+			if(gSetExternDo == 0)  //未使用扩展Do
+			{
+					doChNum = 6;
+			}
+			else if(gSetExternDo == 1)//使用扩展Do
+			{
+				 doChNum = 9;
+			}
+				
+
+
+			
+			   for(u8 i=0;i<doChNum;i++)			
 				{
 				   //gInPutAlarm[i].st_behavior=0;
 					

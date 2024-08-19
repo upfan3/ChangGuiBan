@@ -1131,9 +1131,21 @@ void OnTickAlarm(void)
 					outAlarm[5]=0;
 				}
 				
+				u8 doChNum = 6;
+				if(gSetExternDo == 0)  //未使用扩展Do
+				{
+						doChNum = 6;
+				}
+				else if(gSetExternDo == 1)//使用扩展Do
+				{
+					 doChNum = 9;
+				}
+				
+				
+				
 			  if(gTestDo==0)
 				{
-					for(u8 i=0;i<9;i++)			
+					for(u8 i=0;i<doChNum;i++)			
 					{
 							// if( gInPutAlarm[i].st_behavior>0)
 							if(gDoType[i]>0)
