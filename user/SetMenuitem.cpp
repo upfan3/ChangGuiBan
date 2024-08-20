@@ -28,7 +28,7 @@ extern s16 preAlarmCount;
 extern s16 preDayCount;
 extern s16 preBattTestCount;
 extern Item *pSysParaSetMenu;
-extern u16 adData[5][11];
+
 extern u8 gTestDo;
 
 

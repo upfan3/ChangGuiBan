@@ -2534,11 +2534,11 @@ void CYDT1363::setXXD8F(void)//模拟量校准
 	  if(AsciitoHex32L(&cmd_dat ,&m_recvdata[4])==0){ReturnVailData(6);return ;}
 		if(cmd_type==0)//电压
 		{
-			      gyh[3]=*((float*)&cmd_dat)*100;
-			      gxh[3]=Yout[3];	
+			       gyh[3]=*((float*)&cmd_dat)*100;
+						 gxh[3]=adData[3][10];	
+						 gyl[3]=0;
+						 gxl[3]=0;	
 			
-			      gyl[3]=0;
-						gxl[3]=0;
 			
 			      
 			      
@@ -2562,39 +2562,19 @@ void CYDT1363::setXXD8F(void)//模拟量校准
 							  gxl[4]=pgh52c0->setIvalue(*((float*)&cmd_dat)*10,4);
 							  pgh52c0->SaveAdcData();
 						}
-//						else if(cmd_ch==3)//通道0高点 用户电流1 
-//						{
-//							   gyh[0]= *((float*)&cmd_dat)*10;
-//								 gxh[0]=AD_channel[0];	
-//							
-//							  pgh52c0->SaveAdcData();
-//							
-//						}
-//						else if(cmd_ch==4)//通道1高点 用户电流2 
-//						{
-//							  gyh[1]= *((float*)&cmd_dat)*10;
-//								gxh[1]=AD_channel[1];	
-//							
-
-//							 pgh52c0->SaveAdcData();
-//							
-//						}
-//						else if(cmd_ch==13)//通道0低点 用户电流1 
-//						{
-//							   gyl[0]= *((float*)&cmd_dat)*10;
-//								 gxl[0]=AD_channel[0];	
-//							
-//							pgh52c0->SaveAdcData();
-//							
-//						}
-//						else if(cmd_ch==14)//通道1低点 用户电流2 
-//						{
-//							  gyl[1]= *((float*)&cmd_dat)*10;
-//								gxl[1]=AD_channel[1];	
-//							
-//							pgh52c0->SaveAdcData();
-//							
-//						}
+						else if(cmd_ch==3)//用户电流1 置0点
+						{
+							  
+							  gxl[0]=adData[0][10];//显示当采样电压
+							  pgh52c0->SaveAdcData();
+							
+						}
+						else if(cmd_ch==4)//用户电流2 置0点
+						{
+							 gxl[1]=adData[1][10];//显示当采样电压
+							 pgh52c0->SaveAdcData();
+							
+						}
 						else if(cmd_ch==21)//通道2 分流器值
 						{
 							  gyh[2]=*((float*)&cmd_dat)/100;
@@ -2603,6 +2583,17 @@ void CYDT1363::setXXD8F(void)//模拟量校准
 						else if(cmd_ch==22)//通道4 分流器值
 						{
 							  gyh[4]=*((float*)&cmd_dat)/100;
+						  	pgh52c0->SaveAdcData();
+							
+						}
+						else if(cmd_ch==23)//用户1 量程
+						{
+							  gxh[0]=*((float*)&cmd_dat)/100;
+							  pgh52c0->SaveAdcData();
+						}
+						else if(cmd_ch==24)//用户2 量程
+						{
+							  gxh[1]=*((float*)&cmd_dat)/100;
 						  	pgh52c0->SaveAdcData();
 							
 						}

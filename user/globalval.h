@@ -748,6 +748,7 @@ extern u8 setbranch[10];
 extern u8 setbranchflag;
 
 extern u16 Yout[7];
+extern u16 adData[5][11];
 
 //²Ù×÷ 
 
