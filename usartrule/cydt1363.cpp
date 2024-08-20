@@ -516,7 +516,11 @@ void CYDT1363::DuleWith1363Data(void)//1363协议打包处理
 								 }else if(m_cid1==0x43){ set4341F();//光伏模块
 								 }else if(m_cid1==0xE1){ setE141F();//系统
 								 }else if(m_cid1==0xE2){ setE241F();//配电分路
-								 }
+								 }else {
+								           m_rtn=4;
+													 SetDataLen(m_sdatlen);
+													 Set1363Packet();
+								 } 
 							}
 							else if(m_cid2==0x43)//状态指令
 							{
@@ -524,6 +528,10 @@ void CYDT1363::DuleWith1363Data(void)//1363协议打包处理
 								 }else if(m_cid1==0x41){ set4143F();//整流模块
 								 }else if(m_cid1==0x42){ set4243F();//直流瓶
 								 }else if(m_cid1==0xE1){ setE143F();//系统
+								 }else {
+								           m_rtn=4;
+													 SetDataLen(m_sdatlen);
+													 Set1363Packet();
 								 }
 							}
 							else if(m_cid2==0x44)//告警指令
@@ -534,6 +542,10 @@ void CYDT1363::DuleWith1363Data(void)//1363协议打包处理
 								 }else if(m_cid1==0x43){ set4344F();//光伏模块
 								 }else if(m_cid1==0xE1){ setE144F();//系统
 								 }else if(m_cid1==0xE2){ setE244F();//配电分路
+								 }else {
+								           m_rtn=4;
+													 SetDataLen(m_sdatlen);
+													 Set1363Packet();
 								 }
 							}
 							else if(m_cid2==0x45)//遥控指令
@@ -550,6 +562,10 @@ void CYDT1363::DuleWith1363Data(void)//1363协议打包处理
 								 }else if(m_cid1==0x42){  set4246F();//直流瓶
 								 }else if(m_cid1==0xE1){  setE146F();//系统
 								 }else if(m_cid1==0xE2){  setE246F();//配电分路
+								 }else {
+								           m_rtn=4;
+													 SetDataLen(m_sdatlen);
+													 Set1363Packet();
 								 }
 							}
 							else if(m_cid2==0x48)//设置参数
@@ -582,6 +598,10 @@ void CYDT1363::DuleWith1363Data(void)//1363协议打包处理
 								 else if(m_cid1==0xE1)
 								 {
 									 setE1D2();
+								 }else {
+								           m_rtn=4;
+													 SetDataLen(m_sdatlen);
+													 Set1363Packet();
 								 }
 							}
 							else if(m_cid2==0xD4)//获取告警记录
@@ -595,6 +615,10 @@ void CYDT1363::DuleWith1363Data(void)//1363协议打包处理
 								 if(m_cid1==0xE1)
 								 {
 									  setE1D5F();
+								 }else {
+								           m_rtn=4;
+													 SetDataLen(m_sdatlen);
+													 Set1363Packet();
 								 }
 							}
 							else if(m_cid2==0xD6)//获取时刻表
@@ -3365,42 +3389,42 @@ void CYDT1363::setE244(void)//租户获取告警量
 	
 	
 	///////////////////////////////租户告警内容///////////////////////////////////////////////////////////////////////////////	
-	                        	if(AsciitoHex(&command_group,&m_recvdata[0])==0){ReturnVailData(6);return ;}//无效命令;
-	                        if(command_group==0xff)	
-													{
-                              SetOneByteData(m_dataflag);
-														  
-														   u8 downChNum = 4;
-															if(gSetExternDo == 0)  //未使用扩展Do
-															{
-																	downChNum = 4;
-															}
-															else if(gSetExternDo == 1)//使用扩展Do
-															{
-																 downChNum = 2;
-															}
-														   
-														  SetOneByteData(downChNum);//租户数量 M
-															for(u8 i=0;i<downChNum;i++)
-															{
-																 SetOneByteSwitchStatus(0x80,(pDC8data[i]&0x00000001));//租户一次下电告警
-																 SetOneByteSwitchStatus(0x03,(pDC8data[i]&0x00000080));//租户负载分路断告警
-																 SetOneByteData(0);//铁塔自定义字段数量 a=0
-																 SetOneByteData(0);//厂家自定义字段数量 b=0
-															}
-													}
-													else if((command_group>0)&&(command_group<=4))
-													{
-														  SetOneByteData(m_dataflag);
-														  SetOneByteSwitchStatus(0x80,(pDC8data[command_group-1]&0x00000001));//租户一次下电告警
-														  SetOneByteSwitchStatus(0x03,(pDC8data[command_group-1]&0x00000080));//租户负载分路断告警
-															SetOneByteData(0);//铁塔自定义字段数量 a=0
-															SetOneByteData(0);//厂家自定义字段数量 b=0
-													}
-	                        else
-													{
-														 ReturnVailData(6);return ;
-													}
+			if(AsciitoHex(&command_group,&m_recvdata[0])==0){ReturnVailData(6);return ;}//无效命令;
+		if(command_group==0xff)	
+		{
+				SetOneByteData(m_dataflag);
+				
+				 u8 downChNum = 4;
+				if(gSetExternDo == 0)  //未使用扩展Do
+				{
+						downChNum = 4;
+				}
+				else if(gSetExternDo == 1)//使用扩展Do
+				{
+					 downChNum = 2;
+				}
+				 
+				SetOneByteData(downChNum);//租户数量 M
+				for(u8 i=0;i<downChNum;i++)
+				{
+					 SetOneByteSwitchStatus(0x80,(pDC8data[i]&0x00000001));//租户一次下电告警
+					 SetOneByteSwitchStatus(0x03,(pDC8data[i]&0x00000080));//租户负载分路断告警
+					 SetOneByteData(0);//铁塔自定义字段数量 a=0
+					 SetOneByteData(0);//厂家自定义字段数量 b=0
+				}
+		}
+		else if((command_group>0)&&(command_group<=4))
+		{
+				SetOneByteData(m_dataflag);
+				SetOneByteSwitchStatus(0x80,(pDC8data[command_group-1]&0x00000001));//租户一次下电告警
+				SetOneByteSwitchStatus(0x03,(pDC8data[command_group-1]&0x00000080));//租户负载分路断告警
+				SetOneByteData(0);//铁塔自定义字段数量 a=0
+				SetOneByteData(0);//厂家自定义字段数量 b=0
+		}
+		else
+		{
+			 ReturnVailData(6);return ;
+		}
 	
 	
 	
