@@ -907,42 +907,6 @@ void SetCalibrationBattI(Screen *pCurrentScreen)//用户电流校准
    }
 	 
 	 
-	
-	 
-	 if(ch!=pdisDisPlayData[3])
-	 {
-		 
-		      pdisDisPlayData[7]=pdisDisPlayData[3];
-		 
-				 if(pdisDisPlayData[3]==0)
-				 { 
-					 *((u16 *)(&pdisDisPlayData[8]))=gxl[0];//零点
-					   u8 i=0;
-					   for(i=0;i<6;i++)
-						 {
-							  if(gxh[0]==_rang[i]) //查找,实际量程转换显示程量
-								 break;
-						 }
-						 if(i==6) i=0;
-						 pdisDisPlayData[0]=i;//显示量程
-					 
-					 
-				 }
-				 else if(pdisDisPlayData[3]==1)
-				 {
-					 *((u16 *)(&pdisDisPlayData[8]))=gxl[1];//零点
-					   u8 i=0;
-					   for(i=0;i<6;i++)  //查找,实际量程转换显示程量
-						 {
-							  if(gxh[1]==_rang[i])
-								 break;
-						 }
-						 if(i==6) i=0;
-						 pdisDisPlayData[0]=i;//显示量程				 
-					 
-				 } 		 
-		 
-		} 
    if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==&pdisDisPlayData[0])&&(genterflag==1)) //当确认输入时将值写入
    {
 		    genterflag=0;
@@ -960,25 +924,12 @@ void SetCalibrationBattI(Screen *pCurrentScreen)//用户电流校准
 					  pgh52c0->SaveAdcData();
 	 }
 	  
-	 else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[8]) //当确认输入时将值写入
+	 else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[8])&&( genterflag==1)) //当确认输入时将值写入
    {
 					
-
-					 
-						if(pdisDisPlayData[3]==0)
-					 { 
-						 gxl[0]=*((u16 *)(&pdisDisPlayData[8]));//零点
-					 }
-					 else if(pdisDisPlayData[3]==1)
-					 {
-						 gxl[1]=*((u16 *)(&pdisDisPlayData[8]));//零点
-					 } 
-		     
-					 if( genterflag==1)
-					 {
 						  genterflag=0;
-					    pgh52c0->SaveAdcData();
-					 }
+					    pgh52c0->SaveAdcData();//设置零点保存
+					
 	 }
 	 else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8 *)&pdisDisPlayData[2])&&(genterflag==1))
 	 {
@@ -986,19 +937,70 @@ void SetCalibrationBattI(Screen *pCurrentScreen)//用户电流校准
 					 { 
 							
 							 gxl[0]=adData[0][10];//显示当采样电压
-						  *((u16 *)(&pdisDisPlayData[8]))=gxl[0];//零点
+						  *((u16 *)(&pdisDisPlayData[8]))=gxl[0];//置零点
 						 
 					 }
 					 else if(pdisDisPlayData[3]==1)
 					 {
 							 gxl[1]=adData[1][10];//显示当采样电压
-						  *((u16 *)(&pdisDisPlayData[8]))=gxl[1];//零点
+						  *((u16 *)(&pdisDisPlayData[8]))=gxl[1];//置零点
 					 }
 					 
 					 pdisDisPlayData[2]=0;
 					 genterflag=0;
 					  pgh52c0->SaveAdcData();
-	 }				 
+	 }
+   else //自动刷新显示
+	 {
+	
+		 
+		    
+		  if(pCurrentScreen->m_EnterStatus !=3 )//处于不可编辑状态
+				{
+					 if(pdisDisPlayData[3]==0)
+					 { 
+						 *((u16 *)(&pdisDisPlayData[8]))=gxl[0];//零点
+							 u8 i=0;
+							 for(i=0;i<6;i++)
+							 {
+									if(gxh[0]==_rang[i]) //查找,实际量程转换显示程量
+									 break;
+							 }
+							 if(i==6) i=0;
+							 pdisDisPlayData[0]=i;//显示量程
+						 
+						 
+					 }
+					 else if(pdisDisPlayData[3]==1)
+					 {
+						 *((u16 *)(&pdisDisPlayData[8]))=gxl[1];//零点
+							 u8 i=0;
+							 for(i=0;i<6;i++)  //查找,实际量程转换显示程量
+							 {
+									if(gxh[1]==_rang[i])
+									 break;
+							 }
+							 if(i==6) i=0;
+							 pdisDisPlayData[0]=i;//显示量程				 
+						 
+					 } 	
+				 }	
+				
+        if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[8])&&(pCurrentScreen->m_EnterStatus ==3 ))//处于可编辑状态
+				{
+					 
+						if(pdisDisPlayData[3]==0)
+					 { 
+						 gxl[0]=*((u16 *)(&pdisDisPlayData[8]));//刷新零点
+					 }
+					 else if(pdisDisPlayData[3]==1)
+					 {
+						 gxl[1]=*((u16 *)(&pdisDisPlayData[8]));//刷新零点
+					 } 
+				}				
+		 
+		
+	 }		 
  
 }
 
