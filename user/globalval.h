@@ -644,6 +644,8 @@ extern u16 genergyDateRecordMax;
 extern u16 gdisBattRecordMax;
 extern u16 gdiverter;
 extern u16 goutPutOwrV;
+extern u16 gBattDisCap; //10Ah
+extern u16 gBattDisSoc  ;//10%
 
 extern u8   gSleepOnoff;       //休眠使能
 extern u8   gtestPeriodEnable; //周期测试使能
@@ -668,7 +670,8 @@ extern u8   gtestPeriod;    //自动测试周期 单位为s
 extern u8   gequalTimeMax;    //最长均长延时
 extern u8   gtestTimeout;      //设置测时长
 extern u8   battGroud;          //电池组数
-extern ChEnable chenble;
+//extern ChEnable chenble;
+extern u8 gbattTestMod;
 extern u8 gbootBattCap;
 extern u8 branch[8];
 

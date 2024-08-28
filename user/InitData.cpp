@@ -88,6 +88,9 @@ u16 recoverbat=5000;
 u16 goutPutOwrV=4800;
 
 u16 gk[4]={102,102,102,102};
+u16 gBattDisCap = 100 ; //电池测试放电电量10Ah
+u16 gBattDisSoc = 1000 ;//电池测试放电剩余容量10%
+
 //在此处以上增加双字节参数
 	
 //单字节参数
@@ -125,7 +128,8 @@ DCMParam2 gDcParam2[5]={{1,0,0,0,0,0},{2,0,0,0,0,0},{1,0,0,1,0,2},{2,0,0,1,0,2},
 DCMParam3 gDcParam3[5]={{1,1,0,0,0,0},{2,2,0,0,0,0},{1,1,1,1,1,1},{2,2,2,2,2,2},{1,1,1,1,1,1}};
 u8 battGroud=1;
 
-ChEnable chenble={1,1,1,1,1,1,1,1};	
+//ChEnable chenble={1,1,1,1,1,1,1,1};	
+u8 gbattTestMod = 0;
 u8 monitor_addr=1;
 u8 gcheckBatt=0;//电池在线检测位
 u8 gbootBattCap=30;//85%

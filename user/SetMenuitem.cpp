@@ -75,6 +75,14 @@ u8 CheckParaBoundary(u16 *para,s16 l,s16 h)
      return 0;
 }
 
+u8 CheckParaBoundaryU16(u16 *para,u16 l,u16 h)
+{
+	
+	   if(*(u16 *)para>h){ *(u16 *)para=h;  return 1;}//上限 
+	   if(*(u16 *)para<l){ *(u16 *)para=l;  return 1;}//下限 
+		  return 0;
+}
+
 
 u8 CheckParaBoundary8(u8 *para,u8 l,u8 h)
 {
@@ -271,7 +279,7 @@ void SetBattTestMenu(Screen * pCurrentScreen)//电池测试设置
 							genterflag=0;
 				 }
 		}
-			else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[3])
+		else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[3])
 		{
 			    
 			   CheckParaBoundary((u16 *)&pdisDisPlayData[3],4800,5000);
@@ -281,13 +289,57 @@ void SetBattTestMenu(Screen * pCurrentScreen)//电池测试设置
 			    genterflag=0;
 				}
 		}
+	 if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==&pdisDisPlayData[5])&&(genterflag==1))
+		{
+			                        
+			    gbattTestMod=pdisDisPlayData[5];
+			
+			   pgh52c0->savePara(&gbattTestMod);
+			    genterflag=0;
+		}
+	  else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[6])
+		{
+			    
+			   CheckParaBoundaryU16((u16 *)&pdisDisPlayData[6],0,50000);
+			  if(genterflag==1)
+				{
+			    pgh52c0->savePara(&gBattDisCap);
+			    genterflag=0;
+				}
+		}
+		else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[8])
+		{
+			    
+			   CheckParaBoundary((u16 *)&pdisDisPlayData[8],0,10000);
+			  if(genterflag==1)
+				{
+			    pgh52c0->savePara(&gBattDisSoc);
+			    genterflag=0;
+				}
+		}
 	
+	
+
+
+
+		
+		
+		
+		
 		if(pCurrentScreen->m_EnterStatus!=3)
 			{
 				 pdisDisPlayData[0]=gtestPeriodEnable;
 				 pdisDisPlayData[1]=gtestPeriod;
 				 pdisDisPlayData[2]=gtestTimeout;
 				 (*(u16 *)(&pdisDisPlayData[3]))=gtestV;
+				
+				  pdisDisPlayData[5]=gbattTestMod;
+				 (*(u16 *)(&pdisDisPlayData[6]))= gBattDisCap;
+         (*(u16 *)(&pdisDisPlayData[8]))= gBattDisSoc;
+				
+				
+				
+				
 			}
 	
 }
