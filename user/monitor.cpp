@@ -424,20 +424,23 @@ void Monitor::ChargeConversion(void)//充电状态转换
 	else if(m_workStatusModeFlag==TEST_MOD)//处于测试状态
 	{
 		
-		    	if((m_TimeoutCount==0)||(* m_psysV)<gtestV)//放电测试到时或系统电压少于测试电压
-							{
-									//	m_testFlag=0;
-										m_workMode=MOD_NONE;
-										m_workStatusModeFlag= FLOAT_MOD;
-								     gtestStopTimer=gTimer;//记录结束时间
-								     gtestSaveFlag=1;//设置保存标志
-								      m_saveDischarge=m_vailDischarge;
- 
-								     m_testPeriodCount=gtestPeriod*86400;//重置周期测试计时
-								     return ;
-							}
+            if(
+							   ((gbattTestMod == 0) && (m_TimeoutCount==0))||//时长模式
+						     ((gbattTestMod == 1) && ((* m_psysV)<gtestV))||//电压模式
+						     ((gbattTestMod == 2) && ( m_vailDischarge>=gBattDisCap))||//放电电量模式
+						     ((gbattTestMod == 3) && ( gpSysData[BATT_SOC]<=gBattDisCap))//SOC
+						)
+						{
+							   m_workMode=MOD_NONE;
+								 m_workStatusModeFlag= FLOAT_MOD;
+								 gtestStopTimer=gTimer;//记录结束时间
+								 gtestSaveFlag=1;//设置保存标志
+								 m_saveDischarge=m_vailDischarge;
+                 m_testPeriodCount=gtestPeriod*86400;//重置周期测试计时
+								 return ;
+						}
 						
-						
+
 						 if(m_workMode==FLOAT_MOD)//浮充模式
 							{
 									    m_workMode=MOD_NONE;

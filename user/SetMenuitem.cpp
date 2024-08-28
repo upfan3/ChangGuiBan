@@ -93,7 +93,7 @@ u8 CheckParaBoundary8(u8 *para,u8 l,u8 h)
 }
 
 
-void  SetDCDMenu(Screen * pCurrentScreen)//直流屏更瓣
+void  SetDCDMenu(Screen * pCurrentScreen)//直流屏更新
 {
 	         pdisDisPlayData[0]=gcourrentWorkStatus;
 	          if(gWorkShiftMode==1)
