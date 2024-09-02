@@ -115,7 +115,7 @@ u8  gsetEn=0;
 u8  gAcPhase=1;       //空调相位  1 A  2 B  0C
 u8  gtmpFactor=52;   //mV/度
 u8 gequalTimeMax=12;        //均充最大时长12小时
-u8 gtestTimeout=12;          //周期测试时长          12小时 以秒为单位
+u8 gtestTimeout=120;          //测试时长          12小时 以0.1小时为单位
 u8 gSpeakFlag[30]=
 {
 	0x33,0x33,0x33,0x33,0x33,0x33,0x33,0x33,0x33,0x33,

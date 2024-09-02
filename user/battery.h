@@ -37,6 +37,7 @@ public:
   void ClearTotatleDisChagerTime(void);
 	void ReSetCap(void);
   void Init(void);
+	void SaveSOC(u16 tmpSOC);
   BattCapacity();
  ~BattCapacity();
 

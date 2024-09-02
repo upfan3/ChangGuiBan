@@ -1682,7 +1682,7 @@ void CYDT1363::set4246F(void)
           SetFourByteData((float)gtestPeriodEnable);//周期测试功能
 				  SetFourByteData((float)gtestV/100);//测试终止电压
 				  SetFourByteData((float)gtestPeriod);//电池测试周期
-				  SetFourByteData((float)gtestTimeout);//测试终止时间
+				  SetFourByteData((float)gtestTimeout/10);//测试终止时间
 				  SetFourByteData(0,0x20);//电池备电模式  不支持
 				if(gprotocol !=0 )//h52c0_F
 				{
@@ -1932,7 +1932,7 @@ void CYDT1363::set4248F(void)
 							{
 									gSetBattC=*((float*)&cmd_dat);
 								  pgh52c0->savePara(&gSetBattC);
-								   pbattCap->Init();
+								   pbattCap->ReSetCap();
 							}
 							else if(cmd_type==0xA8)//浮充电压
 							{
@@ -2032,7 +2032,7 @@ void CYDT1363::set4248F(void)
 							}
 			        else if(cmd_type==0xBC)//测试终止时间
 							{
-								   gtestTimeout=*((float*)&cmd_dat); //页面以小时表示，因些"*60",变为分钟
+								   gtestTimeout=*((float*)&cmd_dat)*10; //页面以小时表示，因些"*60",变为分钟
 									 pgh52c0->savePara(&gtestTimeout);
 							}
 							else if(cmd_type==0xBD)//电池备电模式
@@ -3582,7 +3582,7 @@ void CYDT1363::set4246(void)//直流瓶获取参数
           SetFourByteData((float)gtestPeriodEnable);//周期测试使能
 				  SetFourByteData((float)gtestV/100);//测试终止电压
 				  SetFourByteData((float)gtestPeriod);//电池测试周期
-				  SetFourByteData((float)gtestTimeout);//测试终止时间
+				  SetFourByteData((float)gtestTimeout/10);//测试终止时间
 				  SetFourByteData((float)gWorkShiftMode);//电池备电 //错峰使能
 				  SetFourByteData(4);//负载下电模式
 	        SetOneByteData(0);//厂家自定义

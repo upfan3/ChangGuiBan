@@ -269,12 +269,12 @@ void SetBattTestMenu(Screen * pCurrentScreen)//µÁ≥ÿ≤‚ ‘…Ë÷√
 								genterflag=0;
 						}
 		}
-		else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[2])
+		else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[10])
 		{
-			        CheckParaBoundary8(& pdisDisPlayData[2],1,18);
+			        CheckParaBoundary((u16 *)&pdisDisPlayData[10],1,180);
 			   if(genterflag==1)
 				 {
-							 gtestTimeout=pdisDisPlayData[2];
+							 gtestTimeout=pdisDisPlayData[10];
 							pgh52c0->savePara(&gtestTimeout);
 							genterflag=0;
 				 }
@@ -330,7 +330,8 @@ void SetBattTestMenu(Screen * pCurrentScreen)//µÁ≥ÿ≤‚ ‘…Ë÷√
 			{
 				 pdisDisPlayData[0]=gtestPeriodEnable;
 				 pdisDisPlayData[1]=gtestPeriod;
-				 pdisDisPlayData[2]=gtestTimeout;
+				// pdisDisPlayData[2]=gtestTimeout;
+				  (*(u16 *)(&pdisDisPlayData[10])) = gtestTimeout;
 				 (*(u16 *)(&pdisDisPlayData[3]))=gtestV;
 				
 				  pdisDisPlayData[5]=gbattTestMod;

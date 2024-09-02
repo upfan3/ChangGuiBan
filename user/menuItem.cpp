@@ -724,7 +724,11 @@ u8 setMenu(Item **ppItem)
 
 				    pdisDisPlayData[0]=gtestPeriodEnable;
 				    pdisDisPlayData[1]=gtestPeriod;
-				    pdisDisPlayData[2]=gtestTimeout;
+				    //pdisDisPlayData[2]=gtestTimeout;
+				    (*(u16 *)(&pdisDisPlayData[10])) = gtestTimeout;
+				
+				
+				
 				    (*(u16 *)(&pdisDisPlayData[3]))=gtestV;
 				    pdisDisPlayData[5]=gbattTestMod;
 				
@@ -739,7 +743,7 @@ u8 setMenu(Item **ppItem)
 					SetScreenItem(pBattTestSetMenu,       (u8 *)"周期放电测试   %l " ,(u8 *)"CycelTestEn   %l "   ,OnOffLis,&pdisDisPlayData[0],MODIFI_PARA);//
 					SetScreenItem(NULL,                   (u8 *)"测试周期      %D天" ,(u8 *)"TestCycle     %DDay" ,  & pdisDisPlayData[1],NULL,MODIFI_PARA);//
 					SetScreenItem(NULL,                   (u8 *)"测试模式     %l"    ,(u8 *)"TestMod    %l"    ,BattTestModLis,&pdisDisPlayData[5],MODIFI_PARA);
-					SetScreenItem(NULL,                   (u8 *)"测试时长     %D小时",(u8 *)"TestTime      %DH"   , & pdisDisPlayData[2],NULL,MODIFI_PARA);//
+					SetScreenItem(NULL,                   (u8 *)"测试时长     %F.1小时",(u8 *)"TestTime      %F.1H"   , & pdisDisPlayData[10],NULL,MODIFI_PARA|SCREEN_TWO_BYTE);//
 					SetScreenItem(NULL,                   (u8 *)"测试结束电压 %F.2V" ,(u8 *)"TestEndVolt   %F.2V" , & pdisDisPlayData[3],(u8*)&gtestV,MODIFI_PARA|SCREEN_TWO_BYTE);//	
 					SetScreenItem(NULL,                   (u8 *)"放电电量     %G.1AH",(u8 *)"Disch Cap     %G.1AH" , & pdisDisPlayData[6],(u8*)&gBattDisCap,MODIFI_PARA|SCREEN_TWO_BYTE);
 					SetScreenItem(NULL,                   (u8 *)"剩余SOC      %F.2%" ,(u8 *)"SOC           %F.2%" , & pdisDisPlayData[8],(u8*)&gBattDisSoc,MODIFI_PARA|SCREEN_TWO_BYTE);

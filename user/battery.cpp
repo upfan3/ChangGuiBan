@@ -27,9 +27,23 @@ TotalDisChagerTime=0;
 LastDisChagerTime=0;
 BattCurrentLast = 0;	//上一轮容量计算时的电池电流 0.1A
 	
-//Capacity =(int64_t)gSetBattC *10*3600*1000 ;//gSetBattC Ah= gSetBattC *10(0.1Ah) = gSetBattC * 10 *3600 (0.1As) = gSetBattC * 10 *3600 *1000 (0.1Ams)
-Capacity =(int64_t)gSetBattC*3600; //注为计算百分比方便少乘10000
-CapacityNow = Capacity*10000;		//算法属性：当前保有电量 (0.1Ams) 
+u16 tmpCap,tmpCap2;	
+	tmpCap=bkp_data_read(BKP_DATA_0 );
+	tmpCap2=bkp_data_read(BKP_DATA_1 );
+	tmpCap2=~tmpCap2;
+	
+	if((tmpCap == tmpCap2)&&(tmpCap<=10000))
+  {
+		 Capacity =(int64_t)gSetBattC*3600; //注为计算百分比方便少乘
+		 CapacityNow =(int64_t)tmpCap*Capacity;
+	}
+	else
+	{//Capacity =(int64_t)gSetBattC *10*3600*1000 ;//gSetBattC Ah= gSetBattC *10(0.1Ah) = gSetBattC * 10 *3600 (0.1As) = gSetBattC * 10 *3600 *1000 (0.1Ams)
+      Capacity =(int64_t)gSetBattC*3600; //注为计算百分比方便少乘10000
+		  CapacityNow = Capacity*10000;		//算法属性：当前保有电量 (0.1Ams) 
+	}
+	
+
 
 TimeStamp1 = 0;	//时间属性：时间戳，单位：ms
 IntervalTime = 0;	//时间属性：记录主控函数被调用时间间隔，单位：ms
@@ -40,6 +54,13 @@ BattCapacity::~BattCapacity()
 {
 }
 
+void BattCapacity::SaveSOC(u16 tmpSOC)
+{
+
+	bkp_data_write(BKP_DATA_0,tmpSOC);//在备份寄存，设置标志位
+	bkp_data_write(BKP_DATA_1,~tmpSOC);//在备份寄存器，保存总包数  
+	
+}
 
 /**************************************************************************************
 	1.函数：Control
@@ -74,10 +95,10 @@ char BattCapacity::Update(u16 DCVolt, s16 BatCurr, u32 TimeStamp)
 	   CapacityNow +=(s32) ((BatCurr + BattCurrentLast) / 2 * IntervalTime);
 			if(CapacityNow<0) CapacityNow=0;
 	    if((CapacityNow/10000)>Capacity) CapacityNow=Capacity*10000;
-	
+	    //SaveCapacity();
 			//SOC = CapacityNow/(Capacity/10000);
        SOC = CapacityNow/Capacity;//Capacity少乘10000
-	
+	     SaveSOC(SOC);
 	  if(BatCurr>0)
 		{CurrChargeState=BATT_IN;}//充电状态
 	  else
@@ -100,17 +121,8 @@ char BattCapacity::Update(u16 DCVolt, s16 BatCurr, u32 TimeStamp)
 					 }
 					 
 	         
-	
-		   
-	
-	
-	
-	
-	
-	
 	  BattCurrentLast=BatCurr;
 		LastChargeState=CurrChargeState;
-
 
 
 }

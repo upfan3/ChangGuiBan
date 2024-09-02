@@ -330,10 +330,12 @@ void Monitor::ChargeConversion(void)//充电状态转换
 						{
 							m_waitfordalay=0;
 				    // m_testFlag=1;
-					   m_TimeoutCount=gtestTimeout*3600;//设置测时长
+					   m_TimeoutCount=gtestTimeout*360;//设置测时长
 					   m_workStatusModeFlag=TEST_MOD;
 					   m_workMode=MOD_NONE;
 					   gtestStarTimer=gTimer;
+						 m_vailDischargebase = m_vailDischarge;//重新初始化放电电量偏移量
+						 m_vailDischargeBattTest=0;
 							return;
 						}
 					}
@@ -344,10 +346,12 @@ void Monitor::ChargeConversion(void)//充电状态转换
 				 {
 					  m_waitfordalay=0;
 				    // m_testFlag=1;
-					   m_TimeoutCount=gtestTimeout*3600;//设置测时长
+					   m_TimeoutCount=gtestTimeout*360;//设置测时长
 					   m_workStatusModeFlag=TEST_MOD;
 					   m_workMode=MOD_NONE;
 					   gtestStarTimer=gTimer;
+					   m_vailDischargebase = m_vailDischarge;//重新初始化放电电量偏移量
+					   m_vailDischargeBattTest=0;
 					   return;
 				 }
 				 else if(m_workMode==EQUAL_MOD)//手动转均充
@@ -427,15 +431,15 @@ void Monitor::ChargeConversion(void)//充电状态转换
             if(
 							   ((gbattTestMod == 0) && (m_TimeoutCount==0))||//时长模式
 						     ((gbattTestMod == 1) && ((* m_psysV)<gtestV))||//电压模式
-						     ((gbattTestMod == 2) && ( m_vailDischarge>=gBattDisCap))||//放电电量模式
-						     ((gbattTestMod == 3) && ( gpSysData[BATT_SOC]<=gBattDisCap))//SOC
+						     ((gbattTestMod == 2) && ( m_vailDischargeBattTest>=gBattDisCap))||//放电电量模式
+						     ((gbattTestMod == 3) && ( (*(u16 *)&gpSysData[BATT_SOC])<=gBattDisSoc))//SOC
 						)
 						{
 							   m_workMode=MOD_NONE;
 								 m_workStatusModeFlag= FLOAT_MOD;
 								 gtestStopTimer=gTimer;//记录结束时间
 								 gtestSaveFlag=1;//设置保存标志
-								 m_saveDischarge=m_vailDischarge;
+								 m_saveDischarge=m_vailDischargeBattTest;
                  m_testPeriodCount=gtestPeriod*86400;//重置周期测试计时
 								 return ;
 						}
@@ -2388,7 +2392,8 @@ void Monitor::getBattDischageSOC(u32 tick)
 	  if(startdischargeflag==1)//进入放电时，将累计放电量清零
 			{
 		    m_vailDischarge=0;
-				//m_vailDischarge2=0;
+				m_vailDischargeBattTest=0;
+				m_vailDischargebase=0;
 				startdischargeflag=0;
 			
 			}
@@ -2405,7 +2410,7 @@ void Monitor::getBattDischageSOC(u32 tick)
 		 
 
 				m_vailDischarge=Ah/10;    //m_vailDischarge单位取0.1AH
-				//m_vailDischarge2=Ah/10;    //m_vailDischarge单位取0.1AH
+				m_vailDischargeBattTest=Ah/10-m_vailDischargebase;    //m_vailDischarge单位取0.1AH
 
 		
 		 preTick=tick;

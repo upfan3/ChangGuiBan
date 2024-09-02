@@ -47,7 +47,9 @@ u8 m_workMode;
 
   u16 m_starEualI;
   u16 m_stopEualI;
-  u16 m_vailDischarge;
+  u16 m_vailDischarge;  //¥Ì∑Â”√
+  u16 m_vailDischargeBattTest;//µÁ≥ÿ≤‚ ‘”√
+  u16 m_vailDischargebase;
   u16 m_saveDischarge;
  
 
