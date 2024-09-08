@@ -2713,6 +2713,7 @@ void CYDT1363::setXX51F(void)//工厂信息
 	sprintf((char *)moduleSn,(const char *)"H52C0");
 	
 	sprintf((char *)factory,(const char *)"Mentech");
+	//sprintf((char *)factory,(const char *)"ZTKD");
 	
 	sprintf((char *)sysName,(const char *)"MEC048-600");
 	
@@ -4144,6 +4145,7 @@ void CYDT1363::setXX51(void)//工厂信息
 	
 	
 	sprintf((char *)factory,(const char *)"Mentech");
+	//sprintf((char *)factory,(const char *)"ZTKD");
 
 	
 	moduleName[strlen((const char *)moduleName)]=0x20;

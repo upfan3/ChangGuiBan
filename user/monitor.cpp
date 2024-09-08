@@ -741,10 +741,10 @@ void Monitor::LimitI(void *prule)
 						{
 							 gSetLimitI=(gSetBattC/1)*(*(s16 *)&gSetBattLimitPerCTrough)/10;
 							 m_nolimitIflag=0;
-							 if((( * m_pbattI)<5))//铅酸且在放电状态时不限流
-							 {
-								  m_nolimitIflag=1; 
-							 }
+//							 if((( * m_pbattI)<5))//铅酸且在放电状态时不限流
+//							 {
+//								  m_nolimitIflag=1; 
+//							 }
 							 m_limitBattDischargeflag=0;//释放放电深度标志
 							  m_vailDischarge=0;
 							
@@ -758,10 +758,10 @@ void Monitor::LimitI(void *prule)
 						{
 							 gSetLimitI=(gSetBattC/1)*(*(s16*)&gSetBattLimitPerCNormal)/10;
 							  m_nolimitIflag=0;
-							 if((( * m_pbattI)<5))//铅酸且在放电状态时不限流
-							 {
-								  m_nolimitIflag=1; 
-							 }
+//							 if((( * m_pbattI)<5))//铅酸且在放电状态时不限流
+//							 {
+//								  m_nolimitIflag=1; 
+//							 }
 								m_limitBattDischargeflag=0;//释放放电深度标志
 							m_vailDischarge=0;
 						}
@@ -774,10 +774,10 @@ void Monitor::LimitI(void *prule)
 		        {
 						 gSetLimitI=(gSetBattC/1)*(*(s16*)&gSetBattLimitPerC)/10;//电池限流值为 0.15C C:电池1小时放电量 gSetBattC (50AH /1小时放电量为) 50A* gSetBattLimitI (15 *0.01%)=7.5A 表示为 50*15/10 （0.1A）
 							m_nolimitIflag=0;
-							 if((( * m_pbattI)<5))//铅酸且在放电状态时不限流
-							 {
-								  m_nolimitIflag=1; 
-							 }
+//							 if((( * m_pbattI)<5))//铅酸且在放电状态时不限流
+//							 {
+//								  m_nolimitIflag=1; 
+//							 }
 							m_limitBattDischargeflag=0;//释放放电深度标志
 							m_vailDischarge=0;
 		        }			
@@ -896,7 +896,8 @@ void Monitor::LimitI(void *prule)
 							{
 								  
 									if(*(s16 *)&battlimit>20*msmrCount)
-									{ ZoreIfalg=0;
+									{ 
+										ZoreIfalg=0;
 									     m_lmitI=battlimit*100/msmrCount;
 									
 									     if(m_lmitI>(gMaxModuleCurr*100)) m_lmitI=gMaxModuleCurr*100;
@@ -912,7 +913,7 @@ void Monitor::LimitI(void *prule)
 															if(*((u16*)&gpSysData[2])>5)//模块输出电流大于0.5A时，将模块电流调下来看电池输出
 															{
 																	ZoreIfalg=1;
-																ZoreIV-=1;
+																  ZoreIV-=1;
 															}
 										}
 
