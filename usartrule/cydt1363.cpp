@@ -1221,7 +1221,8 @@ void CYDT1363::set4043F(void)
 	   SetOneByteData(1);//交流瓶数
 		 
 		 SetOneByteData(1);//输出开关数
-		 SetOneByteData(0);//开关M状态
+		 //SetOneByteData(0);//开关M状态
+		 SetOneByteSwitchStatus(1,acAlarmV[6]);//交流输输开关状态
 		 SetOneByteData(1);//自定义P=1
 		 SetOneByteData(mod);//供电方式
 		 

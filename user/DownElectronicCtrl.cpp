@@ -192,10 +192,10 @@ void setRelay(u8 ch,u8 act)
 	        pgh52c0->m_do._doBit.output0=act;//   b0-OC9 
 				 else if(ch==2)
 					pgh52c0->m_do._doBit.output1=act;//   b1-OC10 
-//				 else if(ch==3)
-//				  pgh52c0->m_do._doBit.output5=act;//   b1-OC6
-//				 else if(ch==4)
-//   				pgh52c0->m_do._doBit.output6=act;//   b1-OC7
+				 else if(ch==3)
+				  pgh52c0->m_do._doBit.output5=act;//   b1-OC6
+				 else if(ch==4)
+   				pgh52c0->m_do._doBit.output6=act;//   b1-OC7
 }
 void DownElectronicCtrl(void)
 {  u8  i;

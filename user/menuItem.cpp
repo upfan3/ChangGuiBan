@@ -385,7 +385,7 @@ u8 setMenu(Item **ppItem)
 							SetScreenItem(NULL,    (u8 *)"节能参数设置 ",(u8 *)"SaveEnergy set "    ,NULL,(u8 *)(&pSavePowrSetMenu),NEXT_SCREEN);//
 							SetScreenItem(NULL,    (u8 *)"告警参数设置 ",(u8 *)"AlarmParameterSet " ,NULL,(u8 *)(&pAlarmParaSetMenu),NEXT_SCREEN);//
 							SetScreenItem(NULL,    (u8 *)"电池下电设置 ",(u8 *)"BLVD Set "          ,NULL,(u8 *)(&pBattDownParaSetMenu),NEXT_SCREEN);//
-							SetScreenItem(NULL,    (u8 *)"用户下电设置 ",(u8 *)"LLVD Set "          ,NULL,(u8 *)(&pUsrDownParaSetMenu),NEXT_SCREEN);//
+							SetScreenItem(NULL,    (u8 *)"分路下电设置 ",(u8 *)"LLVD Set "          ,NULL,(u8 *)(&pUsrDownParaSetMenu),NEXT_SCREEN);//
 							SetScreenItem(NULL,    (u8 *)"输入告警设置 ",(u8 *)"InputAlarmSet"      ,NULL,(u8 *)(&pSetDIMenu),NEXT_SCREEN);
 							SetScreenItem(NULL,    (u8 *)"输出告警设置 ",(u8 *)"OutputAlarm     "   ,NULL,(u8 *)(&pSetDOMenu),NEXT_SCREEN);
 							SetScreenItem(NULL);//结束//14

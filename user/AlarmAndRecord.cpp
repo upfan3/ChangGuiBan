@@ -288,7 +288,17 @@ void OnTickAlarm(void)
 										 }
 										 
 			
+										  if((gInPutAlarm[i].st_AlarmType+20)==ACINPUT)//设置配电2熔丝告警
+										 {
+											  //tuserfues[1]=1;
+											  acAlarmV[6]=5;
+										 }
 										 
+										  if((gInPutAlarm[i].st_AlarmType+20)==SPDSW)//设置配电2熔丝告警
+										 {
+											  //tuserfues[1]=1;
+											  acAlarmV[4]=5;
+										 }
 										 
 									
 							 }
@@ -318,6 +328,17 @@ void OnTickAlarm(void)
 											  pDC8data[1]&=0x7F;
 										 }
 										 
+										  if((gInPutAlarm[i].st_AlarmType+20)==ACINPUT)//设置配电2熔丝告警
+										 {
+											  //tuserfues[1]=1;
+											  acAlarmV[6]=0;
+										 }
+										 
+										 if((gInPutAlarm[i].st_AlarmType+20)==SPDSW)//设置配电2熔丝告警
+										 {
+											  //tuserfues[1]=1;
+											  acAlarmV[4]=0;
+										 }
 										 
 							 }
 				 }
