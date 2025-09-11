@@ -1901,7 +1901,7 @@ void Monitor::Sleep(void *prule)
 						((CanRuleLn *)prule)->m_isCmd = 1;
 						((CanRuleLn *)prule)->m_setData = 0; // 开机
 						m_sleeponff = 3;					 // 进入延迟，等待模块开机稳定输出
-						m_onoffcount = 254;					 // 等待周期
+						m_onoffcount = 600;					 // 等待周期
 					}
 					else
 					{
@@ -1930,7 +1930,7 @@ void Monitor::Sleep(void *prule)
 						((CanRuleLn *)prule)->m_setData = 1; // 关机
 
 						m_sleeponff = 4;
-						m_onoffcount = 50;
+						m_onoffcount = 600;
 					}
 					else
 					{
@@ -1946,11 +1946,13 @@ void Monitor::Sleep(void *prule)
 					if (pv8dat[m_sleephead] == 0) //
 					{
 
-						m_onoffcount--;
-						if (m_onoffcount == 0)
-						{
-							m_sleeponff = 2; // 等待开启成功后，将要进入的状态
-						}
+//						m_onoffcount--;
+//						if (m_onoffcount == 0)
+//						{
+//							m_sleeponff = 2; // 等待开启成功后，将要进入的状态
+//						}
+						m_sleeponff = 2; // 等待开启成功后，将要进入的状态
+						
 					}
 					else // 开启失败，返回1继续开下一下
 					{

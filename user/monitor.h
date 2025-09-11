@@ -81,7 +81,7 @@ u8 m_sleepLastFlag;
 u8 m_sleeponff;
 
 u8 m_sleepBattTest;
-u8 m_onoffcount;
+u16 m_onoffcount;
 
 u16 m_waitTimeOut;
 u16 m_TimeoutCount;
