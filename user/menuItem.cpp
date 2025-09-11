@@ -72,7 +72,7 @@ u8 InitSOC=1;
 s16 preAlarmCount=0;
 s16 preBattTestCount=0;
 s8 preDayCount=0;
-u16 VerNB=110;
+u16 VerNB=111;
 
 
 extern u32 gtest1;
