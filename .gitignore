@@ -5,3 +5,9 @@
 gdh52c0.uvguix.ASUS
 gdh52c0.uvoptx
 gdh52c0.uvprojx
+Objects/can.d
+.gitignore
+Objects/battery.d
+.gitignore
+EventRecorderStub.scvd
+gdh52c0.uvguix.31245

@@ -51,9 +51,8 @@ u8 m_workMode;
   u16 m_vailDischargeBattTest;//µÁ≥ÿ≤‚ ‘”√
   u16 m_vailDischargebase;
   u16 m_saveDischarge;
- 
-
-
+  u16 m_startVoltage;
+  u16 m_endVoltage;    
 
   u16 * m_psysV;
   s16 * m_pbattI;

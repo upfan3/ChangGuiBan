@@ -306,6 +306,7 @@ void Monitor::ChargeConversion(void) // 充电状态转换
 				gtestStarTimer = gTimer;
 				m_vailDischargebase = m_vailDischarge; // 重新初始化放电电量偏移量
 				m_vailDischargeBattTest = 0;
+			  m_startVoltage = *((u16 *)&gpSysData[DCVOLTAGE]);//记录测试初始电池电压				
 				return;
 			}
 		}
@@ -320,6 +321,7 @@ void Monitor::ChargeConversion(void) // 充电状态转换
 			gtestStarTimer = gTimer;
 			m_vailDischargebase = m_vailDischarge; // 重新初始化放电电量偏移量
 			m_vailDischargeBattTest = 0;
+			m_startVoltage = *((u16 *)&gpSysData[DCVOLTAGE]);//记录测试初始电池电压
 			return;
 		}
 		else if (m_workMode == EQUAL_MOD) // 手动转均充
@@ -382,18 +384,25 @@ void Monitor::ChargeConversion(void) // 充电状态转换
 	{
 
 		if (
+			((*m_psysV) < gtestV) ||						 // 电压模式,保底条件
 			((gbattTestMod == 0) && (m_TimeoutCount == 0)) ||						 // 时长模式
-			((gbattTestMod == 1) && ((*m_psysV) < gtestV)) ||						 // 电压模式
 			((gbattTestMod == 2) && (m_vailDischargeBattTest >= gBattDisCap)) ||	 // 放电电量模式
 			((gbattTestMod == 3) && ((*(u16 *)&gpSysData[BATT_SOC]) <= gBattDisSoc)) // SOC
 		)
 		{
+			if(((*m_psysV) < gtestV)&&(gbattTestMod!=1))
+			{
+			BTC_Low = 1;  //触发保底条件则告警
+			}  
+			else
+		  BTC_Low = 0; 
 			m_workMode = MOD_NONE;
 			m_workStatusModeFlag = FLOAT_MOD;
 			gtestStopTimer = gTimer; // 记录结束时间
-			gtestSaveFlag = 1;		 // 设置保存标志
-			m_saveDischarge = m_vailDischargeBattTest;
-			m_testPeriodCount = gtestPeriod * 86400; // 重置周期测试计时
+			gtestSaveFlag = 1;		   // 设置保存标志
+			m_saveDischarge = m_vailDischargeBattTest;     //实际放电电量
+			m_testPeriodCount = gtestPeriod * 86400;       // 重置周期测试计时			
+			m_endVoltage = *((u16 *)&gpSysData[DCVOLTAGE]);//记录放电测试结束电池电压
 			return;
 		}
 

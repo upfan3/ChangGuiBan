@@ -110,7 +110,7 @@
 
 #define SOI        0x7E
 #define EOI        0x0D 
-
+                      
 
 #define cNew(p,t) p=(t *)pvPortMalloc(sizeof(t));\
                    p->Init();
@@ -600,8 +600,11 @@ extern u8 gDoType[9];
 extern u8 gSetExternDo;
 
 //设置参数
-
-
+extern u16 BDIAlarmValue;//电池放电不平衡度 默认值2A
+extern u16 HighLoadCurr;      //负载电流过高
+extern u16 LowSOC;            //电池剩余容量低
+extern u16 Over_ChargeCurrent; //电池充电过流值
+extern u8  BTC_Low;          //电池总容量过低告警
 
 extern u16 gInOwrVLimit;      //输入欠压
 extern u16 gInOverVLimit;     //输入过压 

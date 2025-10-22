@@ -72,8 +72,7 @@ u8 InitSOC=1;
 s16 preAlarmCount=0;
 s16 preBattTestCount=0;
 s8 preDayCount=0;
-u16 VerNB=111;
-
+u16 VerNB=112;
 
 extern u32 gtest1;
 extern u32 gtest2;
@@ -82,6 +81,8 @@ extern u16 gtimeCount100ms;
 const u8 * onofflist[]={(const u8 *)"否",(const u8 *)"是",NULL,(const u8 *)"no",(const u8 *)"yes",NULL};
 void *OnOffLis[]={onofflist};
 
+const u8 *testLis[]={(const u8 *)"无",(const u8 *)"容量低",NULL,(const u8 *)" ",(const u8 *)"SOC LOW",NULL};
+void *Test_Lis[]={testLis};
 const u8 *battTestModLis[] = {(const u8 *)"时长",(const u8 *)"电压",(const u8 *)"放电电量",(const u8 *)"SOC",NULL,
                               (const u8 *)"Time",(const u8 *)"Volt",(const u8 *)"DisCh Cap",(const u8 *)"SOC",NULL};
 void *BattTestModLis[]={battTestModLis};
@@ -726,8 +727,7 @@ u8 setMenu(Item **ppItem)
 				    pdisDisPlayData[1]=gtestPeriod;
 				    //pdisDisPlayData[2]=gtestTimeout;
 				    (*(u16 *)(&pdisDisPlayData[10])) = gtestTimeout;
-				
-				
+				    pdisDisPlayData[12] = BTC_Low;			
 				
 				    (*(u16 *)(&pdisDisPlayData[3]))=gtestV;
 				    pdisDisPlayData[5]=gbattTestMod;
@@ -740,13 +740,16 @@ u8 setMenu(Item **ppItem)
 				{
 				   				
 				   				
-					SetScreenItem(pBattTestSetMenu,       (u8 *)"周期放电测试   %l " ,(u8 *)"CycelTestEn   %l "   ,OnOffLis,&pdisDisPlayData[0],MODIFI_PARA);//
-					SetScreenItem(NULL,                   (u8 *)"测试周期      %D天" ,(u8 *)"TestCycle     %DDay" ,  & pdisDisPlayData[1],NULL,MODIFI_PARA);//
-					SetScreenItem(NULL,                   (u8 *)"测试模式     %l"    ,(u8 *)"TestMod    %l"    ,BattTestModLis,&pdisDisPlayData[5],MODIFI_PARA);
+					SetScreenItem(pBattTestSetMenu,       (u8 *)"周期放电测试   %l " ,  (u8 *)"CycelTestEn   %l "   ,OnOffLis,&pdisDisPlayData[0],MODIFI_PARA);//
+					SetScreenItem(NULL,                   (u8 *)"测试周期      %D天" ,  (u8 *)"TestCycle     %DDay" ,  & pdisDisPlayData[1],NULL,MODIFI_PARA);//
+					SetScreenItem(NULL,                   (u8 *)"测试模式     %l"    ,  (u8 *)"TestMod    %l"    ,BattTestModLis,&pdisDisPlayData[5],MODIFI_PARA);
 					SetScreenItem(NULL,                   (u8 *)"测试时长     %F.1小时",(u8 *)"TestTime      %F.1H"   , & pdisDisPlayData[10],NULL,MODIFI_PARA|SCREEN_TWO_BYTE);//
-					SetScreenItem(NULL,                   (u8 *)"测试结束电压 %F.2V" ,(u8 *)"TestEndVolt   %F.2V" , & pdisDisPlayData[3],(u8*)&gtestV,MODIFI_PARA|SCREEN_TWO_BYTE);//	
+					SetScreenItem(NULL,                   (u8 *)"测试结束电压 %F.2V" ,  (u8 *)"TestEndVolt   %F.2V" , & pdisDisPlayData[3],(u8*)&gtestV,MODIFI_PARA|SCREEN_TWO_BYTE);//	
 					SetScreenItem(NULL,                   (u8 *)"放电电量     %G.1AH",(u8 *)"Disch Cap     %G.1AH" , & pdisDisPlayData[6],(u8*)&gBattDisCap,MODIFI_PARA|SCREEN_TWO_BYTE);
 					SetScreenItem(NULL,                   (u8 *)"剩余SOC      %F.2%" ,(u8 *)"SOC           %F.2%" , & pdisDisPlayData[8],(u8*)&gBattDisSoc,MODIFI_PARA|SCREEN_TWO_BYTE);
+								
+					SetScreenItem(NULL,                   (u8 *)"测试结果     %l" ,   (u8 *)"Test_results  %l" , Test_Lis,&pdisDisPlayData[12],SCREEN_TWO_BYTE);
+					SetScreenItem(NULL,                   (u8 *)"清除告警     %l" ,   (u8 *)"ClearAlarm    %l "   ,OnOffLis,&pdisDisPlayData[13],MODIFI_PARA);//					
 					SetScreenItem(NULL);//结束//14
 					return 1;
 			  }
@@ -801,6 +804,10 @@ u8 setMenu(Item **ppItem)
 				(*(u16 *)&pdisDisPlayData[14])=ghtemp;
 				(*(u16 *)&pdisDisPlayData[16])=gltemp;
 				(*(u16 *)&pdisDisPlayData[18])=goutPutOwrV;
+				(*(u16 *)&pdisDisPlayData[20])=LowSOC;
+				(*(u16 *)&pdisDisPlayData[22])=HighLoadCurr;
+				(*(u16 *)&pdisDisPlayData[24])=BDIAlarmValue;	
+				(*(u16 *)&pdisDisPlayData[26])=Over_ChargeCurrent;					
 			 pAlarmParaSetMenu=pdisPlayItem;
 				if(pAlarmParaSetMenu!=NULL)
 				{
@@ -814,8 +821,13 @@ u8 setMenu(Item **ppItem)
 												SetScreenItem(NULL,   (u8 *)"输出欠压    %F.2V",  (u8 *)"Output V-L   %F.2V",&pdisDisPlayData[18],(u8*)&goutPutOwrV,MODIFI_PARA|SCREEN_TWO_BYTE);
 												SetScreenItem(NULL,   (u8 *)"频率上限    %F.2Hz", (u8 *)"FreqHigh     %F.2Hz",&pdisDisPlayData[10],(u8*)&gOverFLimit,MODIFI_PARA|SCREEN_TWO_BYTE);
 												SetScreenItem(NULL,   (u8 *)"频率下限    %F.2Hz", (u8 *)"FreqLow      %F.2Hz",&pdisDisPlayData[12],(u8*)&gOwrFLimit,MODIFI_PARA|SCREEN_TWO_BYTE);
-												SetScreenItem(NULL,   (u8 *)"电池温度高  %F.2℃", (u8 *)"Batt TH      %F.2℃",&pdisDisPlayData[14],(u8*)&ghtemp,MODIFI_PARA|SCREEN_TWO_BYTE);
-												SetScreenItem(NULL,   (u8 *)"电池温度低  %F.2℃", (u8 *)"Batt TL      %F.2℃",&pdisDisPlayData[16],(u8*)&gltemp,MODIFI_PARA|SCREEN_TWO_BYTE);
+												SetScreenItem(NULL,   (u8 *)"电池温度高  %F.2℃",     (u8 *)"Batt TH      %F.2℃",&pdisDisPlayData[14],(u8*)&ghtemp,MODIFI_PARA|SCREEN_TWO_BYTE);
+												SetScreenItem(NULL,   (u8 *)"电池温度低  %F.2℃",     (u8 *)"Batt TL      %F.2℃",&pdisDisPlayData[16],(u8*)&gltemp,MODIFI_PARA|SCREEN_TWO_BYTE);
+					
+												SetScreenItem(NULL,   (u8 *)"电池SOC低   %F.2%",  (u8 *)"SOC_Low      %F.2%",&pdisDisPlayData[20],(u8*)&LowSOC,MODIFI_PARA|SCREEN_TWO_BYTE);
+												SetScreenItem(NULL,   (u8 *)"负载电流高  %F.1A",  (u8 *)"LoadCurrHigh %F.1A",&pdisDisPlayData[22],(u8*)&HighLoadCurr,MODIFI_PARA|SCREEN_TWO_BYTE);		
+												SetScreenItem(NULL,   (u8 *)"放电不平衡  %F.1A",(u8 *)"BDIAlarmValue %F.1A",&pdisDisPlayData[24],(u8*)&BDIAlarmValue,MODIFI_PARA|SCREEN_TWO_BYTE);	
+												SetScreenItem(NULL,   (u8 *)"充电过流值  %F.1A",(u8 *)"Over_ChargeI  %F.1A",&pdisDisPlayData[26],(u8*)&Over_ChargeCurrent,MODIFI_PARA|SCREEN_TWO_BYTE);						
 												SetScreenItem(NULL);//结束
 					return 1;
 			  }

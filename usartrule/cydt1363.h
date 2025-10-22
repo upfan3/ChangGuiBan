@@ -31,6 +31,7 @@ void set4241F(void);
 void set4341F(void);	
 void setE141F(void);
 void setE241F(void);	
+void setE341F(void);
 
 
 void set4043F(void);
@@ -38,6 +39,7 @@ void set4143F(void);
 void set4243F(void);
 void set4343F(void);
 void setE143F(void);
+void setE343F(void); //扩展参数
 
 void set4044F(void);	
 void set4144F(void);		
@@ -45,23 +47,26 @@ void set4244F(void);
 void set4344F(void);	
 void setE144F(void);
 void setE244F(void);	
+void setE344F(void);//扩展参数	
 
 void set4046F(void);
 void set4146F(void);
 void set4246F(void);
 void setE146F(void);
 void setE246F(void);
-
+void setE346F(void);//扩展参数
 
 void set4048F(void);
 void set4148F(void);
 void set4248F(void);
 void setE148F(void);
 void setE248F(void);
+void setE348F(void);//扩展参数
 
 void set4145F(void);
 void set4345F(void);
 void setE145F(void);
+void setE345F(void);//扩展参数
 
 void setXXD4F(void);//获取告警事件记录
 void set40D6F(void);

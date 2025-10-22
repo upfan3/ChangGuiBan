@@ -282,7 +282,7 @@ void SetBattTestMenu(Screen * pCurrentScreen)//电池测试设置
 		else if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[3])
 		{
 			    
-			   CheckParaBoundary((u16 *)&pdisDisPlayData[3],4800,5000);
+//			   CheckParaBoundary((u16 *)&pdisDisPlayData[3],4800,5000);
 			  if(genterflag==1)
 				{
 			    pgh52c0->savePara(&gtestV);
@@ -317,7 +317,20 @@ void SetBattTestMenu(Screen * pCurrentScreen)//电池测试设置
 			    genterflag=0;
 				}
 		}
-	
+	   else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==&pdisDisPlayData[14])&&(genterflag==1))
+		{
+			
+			
+		}
+	   else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==&pdisDisPlayData[13])&&(genterflag==1))
+		{
+			if(pdisDisPlayData[13]==1)
+			{
+			pdisDisPlayData[13]=0;
+			BTC_Low = 0;//清除告警
+			}
+			    genterflag=0;			
+		}			       	
 	
 
 
@@ -1371,6 +1384,42 @@ void SetAlarmPara(Screen *pCurrentScreen)//告警设置
 															genterflag=0;//
 														}
 		}
+				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&LowSOC)//电池剩余容量低
+		{
+			                     CheckParaBoundary((u16 *)&pdisDisPlayData[20],0,10000);    
+													if(genterflag==1)
+														{ 
+															pgh52c0->savePara(&LowSOC);
+															genterflag=0;//
+														}
+		}
+				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&HighLoadCurr)//负载电流过高
+		{
+			                     CheckParaBoundary((u16 *)&pdisDisPlayData[22],0,1000);    
+													if(genterflag==1)
+														{ 
+															pgh52c0->savePara(&HighLoadCurr);
+															genterflag=0;//
+														}
+		}
+				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&BDIAlarmValue)//电池放电不平衡度
+		{
+			                     CheckParaBoundary((u16 *)&pdisDisPlayData[24],0,1000);    
+													if(genterflag==1)
+														{ 
+															pgh52c0->savePara(&BDIAlarmValue);
+															genterflag=0;//
+														}
+		}
+				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&Over_ChargeCurrent) //电池充电过流值
+		{
+			                     CheckParaBoundary((u16 *)&pdisDisPlayData[26],0,1000);    
+													if(genterflag==1)
+														{ 
+															pgh52c0->savePara(&Over_ChargeCurrent);
+															genterflag=0;//
+														}
+		}
 		           if(pCurrentScreen->m_EnterStatus!=3)
 								{
 										(*(u16 *)&pdisDisPlayData[0])=gInOwrVLimit;
@@ -1383,6 +1432,10 @@ void SetAlarmPara(Screen *pCurrentScreen)//告警设置
 										(*(u16 *)&pdisDisPlayData[14])=ghtemp;
 										(*(u16 *)&pdisDisPlayData[16])=gltemp;
 										(*(u16 *)&pdisDisPlayData[18])=goutPutOwrV;
+										(*(u16 *)&pdisDisPlayData[20])=LowSOC;
+										(*(u16 *)&pdisDisPlayData[22])=HighLoadCurr;
+										(*(u16 *)&pdisDisPlayData[24])=BDIAlarmValue;
+										(*(u16 *)&pdisDisPlayData[26])=Over_ChargeCurrent;									
 								}
 }	
 

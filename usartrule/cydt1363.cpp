@@ -1,7 +1,28 @@
 #include "cydt1363.h"
 #include "Staggeredpeak.h"
+//扩展参数定义
+/*  模拟量  */
+u16 L_Voltage_A;  //A线电压
+u16 L_Voltage_B;  //B线电压
+u16 L_Voltage_C;  //C线电压
+u16 SRC;          //系统额定容量
+u16 RMSC;         //整流模块额定容量
+u8 Overall_Load;  //整机负载百分比
+u8 CE;            //转换效率
 
-CYDT1363 com1363;
+/*  告警量  */
+u8 BCO_Alarm;     //电池充电过流告警
+u8 BDI_Alarm;     //电池放电不平衡告警
+u8 BTC_Low;       //电池总容量过低告警
+u8 SOC_Low;       //电池剩余容量过低告警
+u8 LCO_Alarm;     //负载电流过高告警 
+u8 DC_Com_Int;    //直流屏通讯中断告警
+u8 MM_Fault;      //监控模块故障告警
+
+extern u32 MAlarm_Fan; //模块风扇告警
+extern u32 MAlarm_V_H; //模块高压告警
+extern u32 MAlarm_TempH;//模块过温告警
+CYDT1363 com1363; 
 
 CYDT1363::CYDT1363(void)
 {
@@ -498,6 +519,10 @@ void CYDT1363::DuleWith1363Data(void) // 1363协议打包处理
 					{
 						setE241F(); // 配电分路
 					}
+					else if (m_cid1 == 0xE3)
+					{
+						setE341F(); // 扩展参数
+					}					
 					else
 					{
 						m_rtn = 4;
@@ -522,6 +547,10 @@ void CYDT1363::DuleWith1363Data(void) // 1363协议打包处理
 					else if (m_cid1 == 0xE1)
 					{
 						setE143F(); // 系统
+					}
+					else if (m_cid1 == 0xE3)
+					{
+						setE343F(); // 扩展参数
 					}
 					else
 					{
@@ -556,6 +585,10 @@ void CYDT1363::DuleWith1363Data(void) // 1363协议打包处理
 					{
 						setE244F(); // 配电分路
 					}
+					else if (m_cid1 == 0xE3)
+					{
+						setE344F(); // 扩展参数
+					}
 					else
 					{
 						m_rtn = 4;
@@ -577,6 +610,10 @@ void CYDT1363::DuleWith1363Data(void) // 1363协议打包处理
 					{
 						setE145F(); // 系统
 					}
+					else if (m_cid1 == 0xE3)
+					{
+						setE345F(); // 扩展参数
+					}					
 				}
 				else if (m_cid2 == 0x46) // 获取参数
 				{
@@ -599,6 +636,10 @@ void CYDT1363::DuleWith1363Data(void) // 1363协议打包处理
 					else if (m_cid1 == 0xE2)
 					{
 						setE246F(); // 配电分路
+					}
+					else if (m_cid1 == 0xE3)
+					{
+						setE346F(); // 扩展参数
 					}
 					else
 					{
@@ -628,6 +669,10 @@ void CYDT1363::DuleWith1363Data(void) // 1363协议打包处理
 					else if (m_cid1 == 0xE2)
 					{
 						setE248F(); // 直流瓶
+					}
+					else if (m_cid1 == 0xE3)
+					{
+						setE348F(); // 直流瓶
 					}
 				}
 				else if (m_cid2 == 0x4D) // 获取设备时间
@@ -1242,7 +1287,34 @@ void CYDT1363::setE241F(void)
 	SetDataLen(m_sdatlen);
 	Set1363Packet();
 }
-
+void CYDT1363::setE341F(void)
+{
+	SetOneByteData(m_dataflag);										   // dataflag	
+	L_Voltage_A=pgACmointor->st_Ua*1732/1000;
+	L_Voltage_B=pgACmointor->st_Ub*1732/1000;
+	L_Voltage_C=pgACmointor->st_Uc*1732/1000;	
+	u8 *prateI = ((u8 *)pModuledata->GetDataAddr(MODULE_RATE_I));	
+	u32 *P_pdata =((u32 *)pModuledata->GetDataAddr(POWER));	
+	SRC=*prateI*ModuleOnlineMessage[2];
+	RMSC=*prateI;
+	Overall_Load=*((u16 *)&gpSysData[USER_CURR])*10/SRC;//整机负载百分比
+	uint32_t P_data=0;
+	for (u8 i = 0; i < ModuleOnlineMessage[2]; i++) // 历编所有在线的整流模块
+	{
+	 P_data+=P_pdata[i]/10;	//100倍
+	}	
+	CE=*((u16 *)&gpSysData[DCVOLTAGE])*(*((u16 *)&gpSysData[LOADCURR]))*10/P_data;
+	SetFourByteData((float)L_Voltage_A / 100); // A相电压
+	SetFourByteData((float)L_Voltage_B / 100); // B相电压
+	SetFourByteData((float)L_Voltage_C / 100); // C相电压	
+	
+		SetFourByteData((float)SRC);             //系统额定容量
+		SetFourByteData((float)RMSC);	           //整流模块额定容量
+		SetFourByteData((float)Overall_Load);	   //整机负载百分比
+		SetFourByteData((float)CE);	             //转换效率	
+	SetDataLen(m_sdatlen);
+	Set1363Packet();	
+}
 ///////////////////获取状态量///////////////////////////////////////////////////////////////
 void CYDT1363::set4043F(void)
 {
@@ -1393,7 +1465,13 @@ void CYDT1363::setE143F(void)
 	SetDataLen(m_sdatlen);
 	Set1363Packet();
 }
-
+void CYDT1363::setE343F(void)
+{
+		SetOneByteData(m_dataflag); // dataflag
+    SetOneByteData(gtmpCompEn); //温度补偿使能
+		SetDataLen(m_sdatlen);
+	  Set1363Packet();
+}
 ///////////////////获取告警量///////////////////////////////////////////////////////////////
 void CYDT1363::set4044F(void)
 {
@@ -1639,7 +1717,68 @@ void CYDT1363::setE244F(void)
 	SetDataLen(m_sdatlen);
 	Set1363Packet();
 }
+void CYDT1363::setE344F(void)
+{
+	u8 tmplen = 0, moduleNum = 0;
+	SetOneByteData(m_dataflag); // dataflag
+ // 电池充电过流告警
+  if(*((s16 *)&gpSysData[TOTAL_BATTI])>Over_ChargeCurrent)
+		BCO_Alarm = 1;
+	else
+		BCO_Alarm = 0;
+ //电池放电不平衡告警	
+  if(battGroud==1)
+	{		
+    BDI_Alarm=0;	
+	}
+	else
+	{
+		s16 Batt_Current1=*((s16 *)&gpSysData[BATT_CURR1]);
+		s16 Batt_Current2=*((s16 *)&gpSysData[BATT_CURR2]);
+	  if(((Batt_Current2-Batt_Current1)>BDIAlarmValue||(Batt_Current1-Batt_Current2)>BDIAlarmValue)&&Batt_Current2<0&&Batt_Current1<0)
+			BDI_Alarm=1;
+		else
+			BDI_Alarm=0;
+	}
+//电池剩余容量低	
+	if((*((u16 *)&gpSysData[BATT_SOC]))<LowSOC)
+		SOC_Low=1;
+	else
+		SOC_Low=0;
+//负载电流过高
+if((*((s16 *)&gpSysData[USER_CURR]))>HighLoadCurr)
+	LCO_Alarm=1;
+else 
+	LCO_Alarm=0;
 
+	SetOneByteSwitchStatus(BCO_Alarm, 1);			 // 电池充电过流告警
+	SetOneByteSwitchStatus(BDI_Alarm, 1);			 //电池放电不平衡告警
+	SetOneByteSwitchStatus(BTC_Low, 1);        //电池总容量过低告警
+	SetOneByteSwitchStatus(SOC_Low, 1);			   //电池剩余容量过低告警
+	SetOneByteSwitchStatus(LCO_Alarm, 1);			 //负载电流过高告警		
+	SetOneByteData(0);		 // 直流屏通讯中断告警
+	SetOneByteData(0);	   //监控模块故障告警
+	SetOneByteData(0);		 //市电切换失败故障告警
+	SetOneByteData(0);	   //交流屏通讯中断告警
+
+	tmplen = m_sdatlen;			// 暂存模块数位置
+	SetOneByteData(0);			// 临时写入模块数
+	u8 *moduletype = ((u8 *)pModuledata->GetDataAddr(MODULETYPE));
+	for (u8 i = 0; i < ModuleOnlineMessage[2]; i++) // 历编所有在线的整流模块
+	{
+		if (moduletype[i] == ACDC)
+		{
+        SetOneByteSwitchStatus((MAlarm_Fan>>i)&1u,1);  //模块风扇告警
+        SetOneByteSwitchStatus((MAlarm_V_H>>i)&1u,1);	 //模块过压告警		
+        SetOneByteSwitchStatus((MAlarm_TempH>>i)&1u,1);//模块过温告警
+			moduleNum++;
+		}
+	}
+	HextoAscii(&m_senddata[13 + tmplen], moduleNum); // 设置真实模块数
+
+	SetDataLen(m_sdatlen);
+	Set1363Packet();
+}
 ///////////////////获取参数///////////////////////////////////////////////////////////////
 void CYDT1363::set4046F(void)
 {
@@ -1829,7 +1968,12 @@ void CYDT1363::setE246F(void)
 	SetDataLen(m_sdatlen);
 	Set1363Packet();
 }
-
+void CYDT1363::setE346F(void)
+{
+	SetFourByteData((float)gtmpFactor16); //温度补偿系数
+	SetDataLen(m_sdatlen);
+	Set1363Packet();	
+}
 ///////////////////设置参数///////////////////////////////////////////////////////////////
 void CYDT1363::set4048F(void)
 {
@@ -2283,6 +2427,32 @@ void CYDT1363::setE248F(void)
 	SetDataLen(m_sdatlen);
 	Set1363Packet();
 }
+void CYDT1363::setE348F(void)
+{
+	u32 cmd_dat = 0;
+	u8 cmd_type = 0;
+
+	if (AsciitoHex(&cmd_type, &m_recvdata[0]) == 0)
+	{
+		ReturnVailData(6);
+		return;
+	} // 无效命令;
+	if (AsciitoHex32L(&cmd_dat, &m_recvdata[2]) == 0)
+	{
+		ReturnVailData(6);
+		return;
+	}
+	
+	if (cmd_type == 0x80) // 温度补偿系数
+	{
+		gtmpFactor16= (u16)(*((float *)&cmd_dat));
+		pgh52c0->savePara(&gtmpFactor16);
+	}
+	else
+			m_rtn = 6;
+	SetDataLen(m_sdatlen);
+	Set1363Packet();	
+}
 ////////////////////遥控/////////////////////////////////////////////
 void CYDT1363::set4145F(void)
 {
@@ -2413,6 +2583,37 @@ void CYDT1363::setE145F(void)
 	SetDataLen(m_sdatlen);
 	Set1363Packet();
 }
+void CYDT1363::setE345F(void)
+{
+	u8 cmd_type = 0;
+
+	if (AsciitoHex(&cmd_type, &m_recvdata[0]) == 0)
+	{
+		ReturnVailData(6);
+		return;
+	} // 无效命令;
+	if (cmd_type == 0x10)
+	{
+	gtmpCompEn =1;
+	pgh52c0->savePara(&gtmpCompEn);	//温度补偿开启
+	}	
+	else if(cmd_type == 0x1F)
+	{
+	gtmpCompEn =0;
+	pgh52c0->savePara(&gtmpCompEn);		//温度补偿关闭
+	}
+	else if(cmd_type == 0x20)
+	{
+			BTC_Low = 0;//清除告警		
+	}
+	else
+	{
+		m_rtn = 6;
+	}
+	SetDataLen(m_sdatlen);
+	Set1363Packet();
+}
+
 ////////////////////获取扩展参数/////////////////////////////////////
 
 void CYDT1363::set40D2F(void)

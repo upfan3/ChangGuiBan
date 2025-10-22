@@ -6,7 +6,9 @@ u32 romveModuleMasklist;
 
 u8 testaddr=0;
 
-
+u32 MAlarm_Fan=0; //模块风扇告警
+u32 MAlarm_V_H=0; //模块过压告警
+u32 MAlarm_TempH=0;//模块过温告警
 u16 gVac[7]={0,0,0,0,0,0,0};
 extern u16 gsafedisV;
 extern u8 gmoduleInputLowV;
@@ -552,8 +554,32 @@ u8 CanRuleLn::DuleWithData(PCanBuf pCanbuf,DATABASE *pdatabase)
 																			 {
 																				 pv8dat[testaddr]=0;
 																			 }
-													
-															
+															         if((((tmpdat>>5)&0x01)!=0)||(((tmpdat>>6)&0x01)!=0)||(((tmpdat>>29)&0x01)!=0))//风扇告警
+																			 {	
+                                         MAlarm_Fan=MAlarm_Fan|(1u<<testaddr);
+																			 }
+                                       else
+																			 {
+																			 
+																			 }
+	
+															         if((((tmpdat>>1)&0x01)!=0)||(((tmpdat>>3)&0x01)!=0)||(((tmpdat>>23)&0x01)!=0)||(((tmpdat>>26)&0x01)!=0))//过压告警
+																			 {	
+                                         MAlarm_V_H=MAlarm_V_H|(1u<<testaddr);
+																			 }
+                                       else
+																			 {
+																			 
+																			 }
+
+															         if((((tmpdat>>7)&0x01)!=0)||(((tmpdat>>9)&0x01)!=0)||(((tmpdat>>10)&0x01)!=0)||(((tmpdat>>14)&0x01)!=0)||(((tmpdat>>19)&0x01)!=0)||(((tmpdat>>21)&0x01)!=0))//过温告警
+																			 {	
+                                         MAlarm_TempH=MAlarm_TempH|(1u<<testaddr);
+																			 }
+                                       else
+																			 {
+																			 
+																			 }																					 
 															pv8dat=((u8 *)pdatabase->GetDataAddr(LIMIT_CURR_STATUS));
 															         if(((tmpdat>>17)&0x03)!=0)//限流
 																			 {
@@ -727,8 +753,6 @@ u8 CanRuleLn::DuleWithData(PCanBuf pCanbuf,DATABASE *pdatabase)
 								    testaddr=pid->st_sAddr-1;
 								       if(testaddr>30) return RULEERROR;
 								u8 *pv8dat_type=((u8 *)pdatabase->GetDataAddr(MODULETYPE));//模块类型
-							if(pv8dat_type[testaddr]==DCDC)//光伏时才统计总光伏电能
-							{ 
 								      if(pdatabase!=NULL)
 									{
 										u32 *pvdat=((u32 *)pdatabase->GetDataAddr(POWER));
@@ -740,7 +764,6 @@ u8 CanRuleLn::DuleWithData(PCanBuf pCanbuf,DATABASE *pdatabase)
 										
 									}
 									
-							}
 									
 									 while(pSn!=NULL)//模块在线定时器复位
 											 {
