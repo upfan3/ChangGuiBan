@@ -1118,7 +1118,7 @@ void OnTickAlarm(void)
 				else
 				outAlarm[13]=0;
 
-         if((gWarnbit&0x10000000)!=0)//门禁告警
+       if((gWarnbit&0x10000000)!=0)//门禁告警
 		    outAlarm[14]=1;
 				else
 				outAlarm[14]=0;

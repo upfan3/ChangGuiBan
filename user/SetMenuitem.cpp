@@ -6,7 +6,7 @@
 u8 setPeakKey0=1;
 u8 setPeakKey1=1;
 
-
+extern u16 gVac[7];
 
 
 // 门禁 水浸 烟雾 防雷 风机 空调 市电输入 油机输入 防雷开关 电池熔丝 负载熔丝1 负载熔丝2
@@ -30,6 +30,7 @@ extern s16 preBattTestCount;
 extern Item *pSysParaSetMenu;
 
 extern u8 gTestDo;
+extern u8 gSetCurrent;
 
 
 s16 RecordOrderNumToGetAddr(RecordInfo * pRecord,u16 ReLen)
@@ -1394,8 +1395,7 @@ void SetAlarmPara(Screen *pCurrentScreen)//告警设置
 														}
 		}
 				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&HighLoadCurr)//负载电流过高
-		{
-			                     CheckParaBoundary((u16 *)&pdisDisPlayData[22],0,1000);    
+		{   
 													if(genterflag==1)
 														{ 
 															pgh52c0->savePara(&HighLoadCurr);
@@ -1403,8 +1403,7 @@ void SetAlarmPara(Screen *pCurrentScreen)//告警设置
 														}
 		}
 				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&BDIAlarmValue)//电池放电不平衡度
-		{
-			                     CheckParaBoundary((u16 *)&pdisDisPlayData[24],0,1000);    
+		{  
 													if(genterflag==1)
 														{ 
 															pgh52c0->savePara(&BDIAlarmValue);
@@ -1412,8 +1411,7 @@ void SetAlarmPara(Screen *pCurrentScreen)//告警设置
 														}
 		}
 				else  if((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_pParalist==(u8*)&Over_ChargeCurrent) //电池充电过流值
-		{
-			                     CheckParaBoundary((u16 *)&pdisDisPlayData[26],0,1000);    
+		{ 
 													if(genterflag==1)
 														{ 
 															pgh52c0->savePara(&Over_ChargeCurrent);
@@ -1616,6 +1614,13 @@ void SetOter(Screen *pCurrentScreen)//工厂设置
 				         genterflag=0;//
 		}
 		
+		else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[30])&&(genterflag==1))
+		{
+					CheckParaBoundary8(&pdisDisPlayData[30],0,100); 
+					gSetCurrent=(*(u16*)&pdisDisPlayData[30]);
+					pgh52c0->savePara(&gSetCurrent);
+					genterflag=0;
+		}
 	  
 
 		if(pCurrentScreen->m_EnterStatus!=3)
@@ -1629,6 +1634,7 @@ void SetOter(Screen *pCurrentScreen)//工厂设置
 				   pdisDisPlayData[8]=gcheckBatt;
 			     (*(u16*)&pdisDisPlayData[25])=ipPort;
 			    pdisDisPlayData[27]=gprotocol;
+				(*(u16*)&pdisDisPlayData[30])=gSetCurrent;
 			    gTestDo=0;
 			 
 			     for(u8 i=0;i<4;i++)
@@ -2439,7 +2445,23 @@ void SetCalibrationBroadMenu(Screen *pCurrentScreen)
 			
 
 }
-	
+
+
+//void SetVoltest(Screen *pCurrentScreen)
+//{
+//	  if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[0])&&(genterflag==1)) 
+//			{
+//				 genterflag=0;
+//				 gVac[1]=(*(u16 *)&pdisDisPlayData[0]);
+//				 acOnlineTimer[1]=0xFF;
+//			}
+//		else if(((pCurrentScreen->m_pItem[pCurrentScreen->m_head+pCurrentScreen->m_coursItem]).st_plink==&pdisDisPlayData[2])&&(genterflag==1)) 	
+//		{
+//				 genterflag=0;
+//				 gVac[0]=(*(u16 *)&pdisDisPlayData[2]);
+//				 acOnlineTimer[0]=0xFF;
+//		}
+//}
 
 
 

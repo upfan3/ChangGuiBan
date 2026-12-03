@@ -105,7 +105,7 @@
 #define ALARM_RECORD_LEN 2000
 #define ENERGY_DATE_RECORD_LEN 48
 #define DIS_BATT_RECORD_LEN 10
-#define PARA_FLAG 0x6A6A
+#define PARA_FLAG 0x4545
 #define TURN_TIME 3600
 
 #define SOI        0x7E
@@ -200,32 +200,22 @@ enum AlarmType
 	 IN_VA,  //A相电压 3
 	 IN_VB,  //B相电压 4
 	 IN_VC,  //C相电压 5
-	
-
 	 IN_IA,//A相电流   6
 	 IN_IB,//B相电流   7
 	 IN_IC,//C相电流   8
 	
 	 FRQ,//交流频率    9
-	
-	
 	 OWR_PHA,//A相缺相 10
 	 OWR_PHB,//B相缺相 11
 	 OWR_PHC,//C相缺相 12
-	 
-	
 	 USER_BREAK,//分路熔丝  13
 	 USER_DOWN, //分路下电  14
 	 MODULE,   //模块       15
-	 
-
    BATT_TEMP,//电池温度   16
+	
    MONITOR_BRANCH,//本地分路  17
-	 
 	 BATTDOWN_ALARM,//电池下电   18
 	 BATTSUPPLY_ALARM,//电池供电 19
-	 
-	 
 	 
 	 DOOR_OPEN,//门禁           20  //28
 	 WATER_INVASION,//水侵      21  //26
@@ -755,6 +745,8 @@ extern u8 setbranchflag;
 
 extern u16 Yout[7];
 extern u16 adData[5][11];
+
+extern u8 acOnlineTimer[3];
 
 //操作 
 

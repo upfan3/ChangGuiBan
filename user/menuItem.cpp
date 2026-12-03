@@ -1,6 +1,7 @@
 #include "SetMenuitem.h"
 extern u8   gsetEn;
 extern u8 connetstatus;
+extern u16 gVac[7];
  
  Item * pMainMenu=NULL;//主菜单页
  Item *pALARMMenu=NULL;//告警页
@@ -45,6 +46,7 @@ extern u8 connetstatus;
 	Item * pSetPara=NULL;
 	Item *pSYSINFO=NULL;
 	Item *pCalibrationBroadMenu=NULL;//电流板电流校准
+	Item *ptestVol=NULL;
 /*	
 	Item *pBranchDownParaMenu=NULL;//分路下电板参数设置页
 	Item *pSetBranchParaMenu=NULL;//支路设置页
@@ -72,7 +74,9 @@ u8 InitSOC=1;
 s16 preAlarmCount=0;
 s16 preBattTestCount=0;
 s8 preDayCount=0;
-u16 VerNB=112;
+u16 VerNB=114;
+
+extern u8 gSetCurrent;
 
 extern u32 gtest1;
 extern u32 gtest2;
@@ -408,6 +412,7 @@ u8 setMenu(Item **ppItem)
 				    pdisDisPlayData[27] = gprotocol;
 				    pdisDisPlayData[28] = 0;
 				    pdisDisPlayData[29] = gSetExternDo;
+						(*(u16*)&pdisDisPlayData[30]) =gSetCurrent;
 				
 				   for(u8 i=0;i<4;i++)
 					{
@@ -426,10 +431,12 @@ u8 setMenu(Item **ppItem)
 			   
 					SetScreenItem(pSysParaSetMenu,    (u8 *)"时间设置 "           ,(u8 *)"TimeSet "           , NULL,(u8 *)(&pTimeMenu),NEXT_SCREEN);	
 		      SetScreenItem(NULL,               (u8 *)"语言/Language     %l",    NULL                     , LANGList,&pdisDisPlayData[18],MODIFI_PARA);
+//					SetScreenItem(NULL,               (u8 *)"模拟三相电压     ",    (u8 *)"VoltCalibration    " , NULL,(u8 *)(&ptestVol),NEXT_SCREEN);
 					SetScreenItem(NULL,               (u8 *)"电压校准         "   ,(u8 *)"VoltCalibration    " , NULL,(u8 *)(&pCalibrationVMenu),NEXT_SCREEN);//
 					SetScreenItem(NULL,               (u8 *)"电池电流校准     "   ,(u8 *)"BattCurrCalibration", NULL,(u8 *)(&pBattCalibrationMenu),NEXT_SCREEN);  
 				  SetScreenItem(NULL,               (u8 *)"用户电流校准     "   ,(u8 *)"UserCurrCalibration", NULL,(u8 *)(&pCalibrationMenu)    ,NEXT_SCREEN);  
 					SetScreenItem(NULL,               (u8 *)"电流板校准       "   ,(u8 *)"CurrBoardCalibration", NULL,(u8 *)(&pCalibrationBroadMenu),NEXT_SCREEN);
+					SetScreenItem(NULL,               (u8 *)"模块电流补偿 %F.2A"   ,(u8 *)"ModCurCom %F.2A", &pdisDisPlayData[30],NULL,MODIFI_PARA|SCREEN_TWO_BYTE);
 					SetScreenItem(NULL,               (u8 *)"抄表日       %D日", (u8 *)"Meter Date    %DDay", &pdisDisPlayData[0],NULL,MODIFI_PARA);       			 
 					SetScreenItem(NULL,               (u8 *)"通信地址      %D",  (u8 *)"CommAddr      %D"   , &pdisDisPlayData[1],NULL,MODIFI_PARA);					
 					SetScreenItem(NULL,               (u8 *)"模块限流点    %d%", (u8 *)"CurrLimit     %d%"  , &pdisDisPlayData[2],NULL,MODIFI_PARA|SCREEN_TWO_BYTE);
@@ -453,6 +460,22 @@ u8 setMenu(Item **ppItem)
 				   return 0;
 			
 			}
+//			else if(ppItem==&ptestVol)
+//			{
+//			(*(u16 *)&pdisDisPlayData[0])=200;
+//			(*(u16 *)&pdisDisPlayData[2])=200;
+//				 ptestVol=pdisPlayItem;
+//				if(ptestVol!=NULL)
+//				{
+//			    SetScreenItem(ptestVol,           (u8 *)"A相电压    %F.2V", (u8 *)"H/W     V1.0",&pdisDisPlayData[0],NULL,MODIFI_PARA); 
+//					SetScreenItem(NULL,           (u8 *)"C相电压      %F.2V", (u8 *)"H/W     V1.0",&pdisDisPlayData[2],NULL,MODIFI_PARA); 
+//					SetScreenItem(NULL);//结束
+//					return 1; 
+//			  }
+//			  else 
+//				   return 0;
+//			}
+			
 			else if(ppItem==&pSYSINFO)//监控信息界面
 			{
 				  for(u8 i=0;i<22;i++)
@@ -473,7 +496,8 @@ u8 setMenu(Item **ppItem)
 					SetScreenItem(NULL,               (u8 *)"C/SN:%l",    NULL,          SNList,         &_sn,                      0); 
           SetScreenItem(NULL,               (u8 *)"S/SN:%l",    NULL,          SSNList,         &_sn,                      0);
  					SetScreenItem(NULL,               pdisDisPlayData,    NULL,          0,         0,                      0); 
-          SetScreenItem(NULL);//结束
+					SetScreenItem(NULL,               (u8 *)"TongYongDianYuan",    NULL,          0,         0,                      0); 
+					SetScreenItem(NULL);//结束
 					return 1; 
 			  }
 			  else 
@@ -1612,6 +1636,10 @@ void OnTickSetPara(Screen *pCurrentScreen)
 							{
 								  SetCalibrationBroadMenu(pCurrentScreen);
 							}
+//							else if(CurrentPpItem==&ptestVol)
+//							{
+//									SetVoltest(pCurrentScreen);
+//							}
 					
 							
 					
